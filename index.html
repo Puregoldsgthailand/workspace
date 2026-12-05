@@ -176,6 +176,13 @@ textarea.input{resize:vertical;min-height:80px;font-family:inherit}
 .modal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
 .modal h3{font-size:22px;margin-bottom:20px;font-weight:600}
 .modal .form-row{margin-bottom:14px}
+.modal.modal-wide{max-width:980px}
+.si-table{width:100%;border-collapse:collapse;font-size:12px}
+.si-table th{text-align:left;padding:8px 10px;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);background:var(--soft);border-bottom:1px solid var(--line);font-weight:700;white-space:nowrap;position:sticky;top:0;z-index:1}
+.si-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.si-table select.input{padding:6px 8px;font-size:12px;min-width:220px}
+@media (max-width:640px){.si-table select.input{min-width:170px}}
+.modal-wide .btn[disabled]{opacity:.45;pointer-events:none}
 @media (max-width:640px){
   .modal-bg{padding:0;align-items:flex-end}
   .modal{border-radius:16px 16px 0 0;max-width:100%;width:100%;max-height:92vh;padding:20px 16px 24px;animation:slideUp .25s ease-out}
@@ -2503,6 +2510,15 @@ async function pullFromCloud(silent=false){
       return;
     }
 
+    const sameVersion = (record.globalUpdatedAt||0) > 0 && (record.globalUpdatedAt||0) === (S.globalUpdatedAt||0);
+    if(sameVersion){
+      S.cloudSync.lastSyncAt = Date.now();
+      try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){}
+      updateSyncIndicator();
+      if(!silent) toast('Already up to date','success');
+      return;
+    }
+
     // === Deep-equality check via JSON hash — skip render only if cloud truly identical to local ===
     // Hash the actual data so any field change (officeSchedule, atms, ideas, etc.) triggers re-render.
     function quickHash(s){
@@ -2629,7 +2645,7 @@ async function pullFromCloud(silent=false){
           const stillModal = document.getElementById('modalBg')?.classList.contains('show');
           const stillAi = document.getElementById('aiPanel')?.classList.contains('show');
           if(!stillTyping && !stillModal && !stillAi && currentPage){
-            renderPage();
+            renderPage({quiet:true});
           }
         }, 30000);
       }
@@ -2637,7 +2653,7 @@ async function pullFromCloud(silent=false){
     }
 
     renderSidebar();
-    if(currentPage) renderPage();
+    if(currentPage) renderPage({quiet:true});
   }catch(e){
     console.warn('Cloud pull failed:', e);
     if(!silent) toast('Pull failed: '+e.message,'error');
@@ -3010,7 +3026,8 @@ function toast(msg, type=''){
   setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300)}, 3500);
 }
 
-function modal(html){
+function modal(html, opts){
+  $('#modalContent').classList.toggle('modal-wide', !!(opts && opts.wide));
   $('#modalContent').innerHTML = html;
   $('#modalBg').classList.add('show');
 }
@@ -3216,9 +3233,10 @@ function navigate(page){
 }
 
 /* ====== PAGES ====== */
-function renderPage(){
+function renderPage(opts){
   const m = $('#main');
-  m.classList.remove('page'); void m.offsetWidth; m.classList.add('page');
+  if(!(opts && opts.quiet)){ m.classList.remove('page'); void m.offsetWidth; m.classList.add('page'); }
+  else m.classList.remove('page');
   const fn = pageRenderers[currentPage] || pageRenderers.dashboard;
   fn(m);
   document.body.classList.toggle('manager-mode', isManager());
@@ -3961,6 +3979,7 @@ pageRenderers.sales = (m) => {
         <h1 class="page-title editable" data-edit="navLabels.sales">${escapeHtml(S.navLabels.sales)}</h1>
       </div>
       <div class="flex gap-8 flex-wrap">
+        ${isManager()?`<button class="btn btn-ghost" onclick="openSalesImport()">Import Excel</button>`:''}
         <button class="btn btn-ghost" onclick="exportSalesExcel()">Export Excel</button>
         <button class="btn btn-primary" onclick="openSaleModal()">+ Record sale</button>
       </div>
@@ -4391,6 +4410,487 @@ function exportSalesExcel(){
     toast('Export failed: '+e.message,'error');
     console.error(e);
   }
+}
+
+const SALES_IMPORT_FIELDS = {
+  date:['date','paytime','paymenttime','createtime','createdat','createdtime','orderdate','ordertime','saledate','datetime','transactiondate','transactiontime'],
+  time:['time'],
+  productId:['productid','sku','sellersku','productcode','itemcode','itemsku'],
+  productName:['productname','product','title','itemname','goodsname','goods','name'],
+  qty:['quantity','qty','pcs','count'],
+  price:['pricethb','price','unitprice','money','paidprice','sellingprice','itemprice','saleprice'],
+  total:['totalthb','total','totalamount','amountpaid','payamount','paidamount','grandtotal','totalprice'],
+  channel:['channel','saleschannel'],
+  location:['warehouse','location','devicecode','device','devicename','devicenumber','machine','machinecode','atm','store','branch'],
+  payment:['payment','paymethod','paymentmethod','paytype','paymenttype'],
+  staff:['staff','recordedby'],
+  orderNo:['orderitemid','orderno','ordernumber','orderid','ordersn','orderserialnumber','outtradeno','tradeno','transactionid','transactionno'],
+  paid:['ispaid','paystatus','paymentstatus','paidstatus'],
+  status:['shipmentstatus','status','orderstatus','dispensestatus']
+};
+const SI_ONLINE = 'Online::Online Warehouse';
+
+function _siNorm(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/puregold/g,'')
+    .replace(/(\d+(?:\.\d+)?)\s*(grams?|gr|g)\b/g,'$1g')
+    .replace(/[^a-z0-9.฀-๿]/g,'');
+}
+function _siTokens(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/puregold/g,' ')
+    .replace(/(\d+(?:\.\d+)?)\s*(grams?|gr|g)\b/g,' $1g ')
+    .split(/[^a-z0-9.฀-๿]+/)
+    .filter(t=>t && t!=='.');
+}
+function _siNum(v){
+  if(typeof v==='number') return v;
+  const n = parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+function _siApplyTime(d, t){
+  if(t===undefined || t===null || t==='') return;
+  if(typeof t==='number'){
+    const frac = t % 1;
+    const secs = Math.round(frac*86400);
+    d.setHours(Math.floor(secs/3600), Math.floor(secs%3600/60), secs%60, 0);
+    return;
+  }
+  if(t instanceof Date){ d.setHours(t.getHours(), t.getMinutes(), t.getSeconds(), 0); return; }
+  const m = String(t).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?/i);
+  if(!m) return;
+  let h = +m[1];
+  const ap = (m[4]||'').toLowerCase();
+  if(ap==='pm' && h<12) h+=12;
+  if(ap==='am' && h===12) h=0;
+  d.setHours(h, +m[2], +(m[3]||0), 0);
+}
+function _siParseDate(v, t){
+  let d = null;
+  if(v instanceof Date) d = new Date(v.getTime());
+  else if(typeof v==='number' && v>0 && window.XLSX && XLSX.SSF){
+    const c = XLSX.SSF.parse_date_code(v);
+    if(c) d = new Date(c.y, c.m-1, c.d, c.H||0, c.M||0, Math.floor(c.S||0));
+  }else{
+    const s = String(v==null?'':v).trim();
+    if(!s) return null;
+    let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if(m){
+      d = new Date(+m[1], +m[2]-1, +m[3], +(m[4]||0), +(m[5]||0), +(m[6]||0));
+    }else if((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?/i))){
+      let a = +m[1], b = +m[2], y = +m[3];
+      if(y<100) y += 2000;
+      let day = a, mon = b;
+      if(b>12 && a<=12){ day = b; mon = a; }
+      let hh = +(m[4]||0);
+      const ap = (m[7]||'').toLowerCase();
+      if(ap==='pm' && hh<12) hh += 12;
+      if(ap==='am' && hh===12) hh = 0;
+      d = new Date(y, mon-1, day, hh, +(m[5]||0), +(m[6]||0));
+    }else{
+      const p = Date.parse(s);
+      if(!isNaN(p)) d = new Date(p);
+    }
+  }
+  if(!d || isNaN(d.getTime())) return null;
+  if(d.getFullYear()>2400) d.setFullYear(d.getFullYear()-543);
+  _siApplyTime(d, t);
+  if(d.getFullYear()<2000) return null;
+  return d.getTime();
+}
+function _siDetectCols(headerRow){
+  const norm = (headerRow||[]).map(h=>String(h==null?'':h).toLowerCase().replace(/[^a-z0-9]/g,''));
+  const cols = {}, used = new Set();
+  for(const [field, aliases] of Object.entries(SALES_IMPORT_FIELDS)){
+    for(const a of aliases){
+      const i = norm.findIndex((h,j)=>h===a && !used.has(j));
+      if(i>=0){ cols[field] = i; used.add(i); break; }
+    }
+  }
+  return cols;
+}
+function _siParseWorkbook(wb){
+  let best = null;
+  wb.SheetNames.forEach(n=>{
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, defval:'', raw:true, blankrows:true});
+    for(let i=0;i<Math.min(15,aoa.length);i++){
+      const cols = _siDetectCols(aoa[i]);
+      const hasProduct = cols.productName!==undefined || cols.productId!==undefined;
+      const hasPrice = cols.price!==undefined || cols.total!==undefined;
+      if(!hasProduct || !hasPrice || cols.date===undefined) continue;
+      const score = Object.keys(cols).length;
+      if(!best || score>best.score) best = {aoa, hi:i, cols, score};
+    }
+  });
+  if(!best) throw new Error('Header row not found. Required columns: Date, Product, Price.');
+  const {aoa, hi, cols} = best;
+  const records = [];
+  for(let i=hi+1;i<aoa.length;i++){
+    const row = aoa[i] || [];
+    const g = f => cols[f]===undefined ? '' : row[cols[f]];
+    const name = String(g('productName')).trim();
+    const pid = String(g('productId')).trim();
+    if(!name && !pid) continue;
+    if(!pid && /^(total|grand total|sum|subtotal)$/i.test(name)) continue;
+    const qtyRaw = g('qty');
+    const qty = (qtyRaw==='' || qtyRaw==null) ? 1 : Math.round(_siNum(qtyRaw));
+    let price = _siNum(g('price'));
+    const total = _siNum(g('total'));
+    if(!(price>0) && total>0 && qty>0) price = total/qty;
+    price = Math.round(price*100)/100;
+    const date = _siParseDate(g('date'), cols.time!==undefined ? g('time') : undefined);
+    let skip = '';
+    if(!date) skip = 'No date';
+    else if(!(qty>0)) skip = 'No quantity';
+    else if(!(price>0)) skip = 'No price';
+    if(!skip && cols.paid!==undefined){
+      const pn = _siNorm(g('paid'));
+      if(pn && !/^(paid|yes|y|true|1|success|successful)$/.test(pn)) skip = 'Not paid';
+    }
+    if(!skip && cols.status!==undefined){
+      const sr = String(g('status')).trim();
+      if(/(fail|cancel|refund|return|unpaid)/.test(_siNorm(sr))) skip = sr;
+    }
+    records.push({
+      rowNum: i+1, date, productId: pid, productName: name, qty, price,
+      rawLoc: String(g('location')).trim(), rawCh: String(g('channel')).trim(),
+      payRaw: String(g('payment')).trim(), staff: String(g('staff')).trim(),
+      orderNo: String(g('orderNo')).trim(), skip
+    });
+  }
+  if(records.length===0) throw new Error('No sales rows found in the file.');
+  return records;
+}
+function _siLocValid(v){
+  return v===SI_ONLINE || S.atms.some(a=>'ATM::'+a.name===v);
+}
+function _siResolveProduct(r, pMap){
+  const pid = r.productId, name = r.productName;
+  if(pid){
+    const p = S.products.find(x=>String(x.id).trim().toLowerCase()===pid.toLowerCase());
+    if(p) return {src:'direct', pid:p.id, name:p.name};
+  }
+  if(name){
+    const n = _siNorm(name);
+    const p = n && S.products.find(x=>_siNorm(x.name)===n);
+    if(p) return {src:'direct', pid:p.id, name:p.name};
+  }
+  const key = name ? 'name:'+_siNorm(name) : 'id:'+pid.toLowerCase();
+  const label = name || pid;
+  const mapped = pMap[key];
+  const p = mapped ? S.products.find(x=>x.id===mapped) : null;
+  return p ? {src:'map', key, label, pid:p.id, name:p.name} : {src:'unknown', key, label};
+}
+function _siResolveLoc(r, lMap){
+  const ln = _siNorm(r.rawLoc), cn = _siNorm(r.rawCh);
+  if(!ln){
+    if(/atm/.test(cn)){
+      const key = 'loc:atm', label = 'ATM';
+      const v = lMap[key];
+      return (v && _siLocValid(v)) ? {src:'map', key, label, value:v} : {src:'unknown', key, label};
+    }
+    return {src:'direct', value:SI_ONLINE};
+  }
+  const key = 'loc:'+ln;
+  if(lMap[key] && _siLocValid(lMap[key])) return {src:'map', key, label:r.rawLoc, value:lMap[key]};
+  if(ln==='onlinewarehouse' || ln==='online') return {src:'direct', value:SI_ONLINE};
+  const atm = S.atms.find(a=>_siNorm(a.name)===ln) || S.atms.find(a=>{
+    const an = _siNorm(a.name);
+    return an.length>=4 && ln.length>=3 && (ln.includes(an) || an.includes(ln));
+  });
+  if(atm) return {src:'direct', value:'ATM::'+atm.name};
+  if(/online|lazada|shopee|website|web/.test(cn)) return {src:'direct', value:SI_ONLINE};
+  return {src:'unknown', key, label:r.rawLoc};
+}
+function _siPayment(raw, channel){
+  if(channel!=='ATM') return '';
+  const n = String(raw||'').toLowerCase();
+  if(!n) return '';
+  if(/goldpay|pg ?pay/.test(n)) return 'Goldpay.sg';
+  if(/qr|ksher|promptpay/.test(n)) return 'Thai QR';
+  if(/card|paysolution|visa|master|credit|debit/.test(n)) return 'Card';
+  return '';
+}
+function _siSuggestProduct(label){
+  const a = _siTokens(label);
+  if(!a.length) return '';
+  const wa = a.filter(t=>/^\d+(\.\d+)?g$/.test(t));
+  let best = '', bs = 0;
+  S.products.forEach(p=>{
+    const b = _siTokens((p.name||'')+' '+(p.id||''));
+    const wb = b.filter(t=>/^\d+(\.\d+)?g$/.test(t));
+    if(wa.length && wb.length && !wa.some(w=>wb.includes(w))) return;
+    const A = new Set(a), B = new Set(b);
+    let inter = 0;
+    A.forEach(t=>{ if(B.has(t)) inter++; });
+    const sc = inter / Math.min(A.size, B.size);
+    if(sc>bs){ bs = sc; best = p.id; }
+  });
+  return bs>=0.6 ? best : '';
+}
+function _siKey(date, pid, name, wh, qty, price){
+  return Math.floor((date||0)/60000)+'|'+(pid ? String(pid).toLowerCase() : 'n:'+_siNorm(name))+'|'+(wh||'')+'|'+qty+'|'+Math.round(price||0);
+}
+function _siCompute(){
+  const st = window.__si;
+  const saved = S.salesImportMap || {};
+  const pMap = {...(saved.products||{}), ...st.prodMap};
+  const lMap = {...(saved.locations||{}), ...st.locMap};
+  const refLeft = {}, keyLeft = {};
+  S.sales.forEach(s=>{
+    if(s.importRef) refLeft[s.importRef] = (refLeft[s.importRef]||0)+1;
+    const k = _siKey(s.date, s.productId, s.productName, s.warehouse, s.qty, s.price);
+    keyLeft[k] = (keyLeft[k]||0)+1;
+  });
+  const prodKeys = {}, locKeys = {};
+  const rows = st.records.map(r=>{
+    const o = {...r, status:'ok', note:''};
+    if(r.skip){ o.status = 'skip'; o.note = r.skip; return o; }
+    const pr = _siResolveProduct(r, pMap);
+    if(pr.src!=='direct'){
+      const e = prodKeys[pr.key] || (prodKeys[pr.key] = {label:pr.label, count:0, value:pr.pid||''});
+      e.count++;
+    }
+    const lr = _siResolveLoc(r, lMap);
+    if(lr.src!=='direct'){
+      const e = locKeys[lr.key] || (locKeys[lr.key] = {label:lr.label, count:0, value:lr.value||''});
+      e.count++;
+    }
+    if(pr.pid){ o.pid = pr.pid; o.name = pr.name; }
+    if(lr.value){
+      const [ch, wh] = lr.value.split('::');
+      o.channel = ch; o.warehouse = wh;
+      o.payment = _siPayment(r.payRaw, ch);
+    }
+    if(!pr.pid || !lr.value){ o.status = 'map'; o.note = !pr.pid ? 'Choose product' : 'Choose location'; return o; }
+    o.importRef = r.orderNo ? r.orderNo+'|'+o.pid : '';
+    const k = _siKey(o.date, o.pid, o.name, o.warehouse, o.qty, o.price);
+    if(o.importRef && refLeft[o.importRef]>0){ refLeft[o.importRef]--; o.status = 'dup'; o.note = 'Already imported'; }
+    else if(keyLeft[k]>0){ keyLeft[k]--; o.status = 'dup'; o.note = 'Already recorded'; }
+    return o;
+  });
+  return {rows, prodKeys, locKeys};
+}
+function openSalesImport(){
+  if(!isManager()) return;
+  window.__si = null;
+  _siRender();
+}
+function downloadSalesTemplate(){
+  const p1 = S.products[0], p2 = S.products[1] || S.products[0];
+  const atm = S.atms[0];
+  const ds = new Date().toLocaleDateString('en-GB');
+  const data = [
+    ['Date','Time','Product ID','Product Name','Quantity','Price (THB)','Channel','Warehouse','Payment'],
+    [ds,'10:30', p1?p1.id:'G-001', p1?p1.name:'Gold Bar 1g', 1, 2500, 'ATM', atm?atm.name:'MBK Center', 'Goldpay.sg'],
+    [ds,'14:15', p2?p2.id:'G-002', p2?p2.name:'Gold Bar 5g', 2, 12000, 'Online', 'Online Warehouse', ''],
+  ];
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  ws['!cols'] = [{wch:12},{wch:8},{wch:12},{wch:28},{wch:9},{wch:11},{wch:9},{wch:18},{wch:12}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Sales');
+  XLSX.writeFile(wb, 'puregold_sales_template.xlsx');
+}
+function salesImportFile(ev){
+  const f = ev.target.files[0];
+  if(!f) return;
+  const isCsv = /\.csv$/i.test(f.name);
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try{
+      const wb = isCsv
+        ? XLSX.read(e.target.result, {type:'string', raw:true})
+        : XLSX.read(new Uint8Array(e.target.result), {type:'array'});
+      const records = _siParseWorkbook(wb);
+      window.__si = {fileName:f.name, records, prodMap:{}, locMap:{}, suggested:{}, deduct:true};
+      const c = _siCompute();
+      Object.entries(c.prodKeys).forEach(([k, e])=>{
+        if(e.value) return;
+        const sug = _siSuggestProduct(e.label);
+        if(sug){ window.__si.prodMap[k] = sug; window.__si.suggested[k] = true; }
+      });
+      _siRender();
+    }catch(err){
+      toast('Import failed: '+err.message,'error');
+      console.error(err);
+    }
+    ev.target.value = '';
+  };
+  if(isCsv) reader.readAsText(f, 'utf-8');
+  else reader.readAsArrayBuffer(f);
+}
+function salesImportMapProduct(i, v){
+  const st = window.__si, k = window.__siKeys && window.__siKeys.prod[i];
+  if(!st || k===undefined) return;
+  st.prodMap[k] = v;
+  delete st.suggested[k];
+  _siRender();
+}
+function salesImportMapLoc(i, v){
+  const st = window.__si, k = window.__siKeys && window.__siKeys.loc[i];
+  if(!st || k===undefined) return;
+  st.locMap[k] = v;
+  _siRender();
+}
+function _siRender(){
+  const st = window.__si;
+  const box = $('#modalContent');
+  const sc = box ? box.scrollTop : 0;
+  if(!st){
+    modal(`
+      <h3>Import Sales</h3>
+      <input type="file" id="siFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="salesImportFile(event)">
+      <div class="flex gap-8 flex-wrap">
+        <button class="btn btn-primary" onclick="document.getElementById('siFile').click()">Choose Excel file</button>
+        <button class="btn btn-ghost" onclick="downloadSalesTemplate()">Template</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    `, {wide:true});
+    return;
+  }
+  const c = _siCompute();
+  const cnt = {ok:0, dup:0, map:0, skip:0};
+  let total = 0;
+  c.rows.forEach(r=>{ cnt[r.status]++; if(r.status==='ok') total += r.qty*r.price; });
+  const prodKeys = Object.keys(c.prodKeys), locKeys = Object.keys(c.locKeys);
+  window.__siKeys = {prod:prodKeys, loc:locKeys};
+  const prodOpts = sel => `<option value="">— Choose product —</option>` + S.products.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===sel?'selected':''}>${escapeHtml(p.id)} — ${escapeHtml(p.name)}</option>`).join('');
+  const locOpts = sel => `<option value="">— Choose location —</option><option value="${SI_ONLINE}" ${sel===SI_ONLINE?'selected':''}>Online · Online Warehouse</option>` + S.atms.map(a=>{
+    const v = 'ATM::'+a.name;
+    return `<option value="${escapeHtml(v)}" ${v===sel?'selected':''}>ATM · ${escapeHtml(a.name)}</option>`;
+  }).join('');
+  const stat = (label, n, color) => `<div class="card" style="padding:10px 14px;flex:1 1 130px;box-shadow:none"><div class="card-title" style="margin-bottom:4px">${label}</div><div style="font-size:20px;font-weight:600;color:${color}">${n}</div></div>`;
+  const tag = r => {
+    if(r.status==='ok') return `<span class="task-tag tag-low">Ready</span>`;
+    if(r.status==='dup') return `<span class="task-tag" style="background:var(--soft);color:var(--text-muted)">${escapeHtml(r.note)}</span>`;
+    if(r.status==='map') return `<span class="task-tag tag-mid">${escapeHtml(r.note)}</span>`;
+    return `<span class="task-tag tag-high">${escapeHtml(r.note)}</span>`;
+  };
+  const fmtDate = ts => ts ? new Date(ts).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+  const maxRows = 300;
+  modal(`
+    <h3>Import Sales</h3>
+    <div class="muted" style="font-size:12px;margin:-10px 0 14px">${escapeHtml(st.fileName)} · ${c.rows.length} rows</div>
+    <div class="flex gap-8 flex-wrap mb-16">
+      ${stat('Ready', cnt.ok, 'var(--green)')}
+      ${stat('Already in system', cnt.dup, 'var(--text-muted)')}
+      ${stat('Need matching', cnt.map, cnt.map?'var(--orange)':'var(--text-muted)')}
+      ${stat('Skipped', cnt.skip, cnt.skip?'var(--red)':'var(--text-muted)')}
+    </div>
+    ${prodKeys.length?`
+      <div class="section-title" style="font-size:14px;margin-bottom:8px">Match products</div>
+      <div style="overflow:auto;margin-bottom:16px;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <table class="si-table">
+          <thead><tr><th>Name in file</th><th style="text-align:right">Rows</th><th>Product in inventory</th></tr></thead>
+          <tbody>
+            ${prodKeys.map((k,i)=>{
+              const e = c.prodKeys[k];
+              const sel = st.prodMap[k]!==undefined ? st.prodMap[k] : e.value;
+              return `<tr>
+                <td>${escapeHtml(e.label)}${st.suggested[k]?` <span class="task-tag tag-mid" style="margin-left:4px">Suggested</span>`:''}</td>
+                <td style="text-align:right">${e.count}</td>
+                <td><select class="input" onchange="salesImportMapProduct(${i}, this.value)">${prodOpts(sel)}</select></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `:''}
+    ${locKeys.length?`
+      <div class="section-title" style="font-size:14px;margin-bottom:8px">Match locations</div>
+      <div style="overflow:auto;margin-bottom:16px;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <table class="si-table">
+          <thead><tr><th>Location in file</th><th style="text-align:right">Rows</th><th>Channel & Warehouse</th></tr></thead>
+          <tbody>
+            ${locKeys.map((k,i)=>{
+              const e = c.locKeys[k];
+              const sel = st.locMap[k]!==undefined ? st.locMap[k] : e.value;
+              return `<tr>
+                <td>${escapeHtml(e.label)}</td>
+                <td style="text-align:right">${e.count}</td>
+                <td><select class="input" onchange="salesImportMapLoc(${i}, this.value)">${locOpts(sel)}</select></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `:''}
+    <div style="overflow:auto;max-height:46vh;border:1px solid var(--line);border-radius:var(--radius-sm)">
+      <table class="si-table">
+        <thead><tr><th>Row</th><th>Date</th><th>Product</th><th style="text-align:right">Qty</th><th style="text-align:right">Price</th><th>Location</th><th>Payment</th><th>Status</th></tr></thead>
+        <tbody>
+          ${c.rows.slice(0, maxRows).map(r=>`<tr>
+            <td class="muted">${r.rowNum}</td>
+            <td style="white-space:nowrap">${fmtDate(r.date)}</td>
+            <td>${r.pid?`${escapeHtml(r.name)}<div class="muted" style="font-size:11px">${escapeHtml(r.pid)}</div>`:`<span class="muted">${escapeHtml(r.productName||r.productId)}</span>`}</td>
+            <td style="text-align:right">${r.qty||''}</td>
+            <td style="text-align:right;white-space:nowrap">${r.price?fmtTHB(r.price):''}</td>
+            <td style="white-space:nowrap">${r.warehouse?escapeHtml((r.channel==='ATM'?'ATM · ':'')+r.warehouse):`<span class="muted">${escapeHtml(r.rawLoc||'')}</span>`}</td>
+            <td style="white-space:nowrap">${escapeHtml(r.payment||'')}</td>
+            <td style="white-space:nowrap">${tag(r)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    ${c.rows.length>maxRows?`<div class="muted" style="font-size:11px;margin-top:6px">First ${maxRows} of ${c.rows.length} rows shown</div>`:''}
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:16px 0;cursor:pointer">
+      <input type="checkbox" ${st.deduct?'checked':''} onchange="window.__si.deduct=this.checked" style="accent-color:var(--gold);width:16px;height:16px">
+      Deduct stock from warehouses
+    </label>
+    <div class="flex gap-8 flex-wrap">
+      <button class="btn btn-primary" ${cnt.ok?'':'disabled'} onclick="salesImportConfirm()">Import ${cnt.ok} sale${cnt.ok===1?'':'s'} · ${fmtTHB(total)}</button>
+      <button class="btn btn-ghost" onclick="openSalesImport()">Choose another file</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  `, {wide:true});
+  const nb = $('#modalContent');
+  if(nb) nb.scrollTop = sc;
+}
+function salesImportConfirm(){
+  if(!isManager()) return;
+  const st = window.__si;
+  if(!st) return;
+  const c = _siCompute();
+  const ready = c.rows.filter(r=>r.status==='ok');
+  if(!ready.length) return toast('Nothing to import','error');
+  const batch = 'IMP-'+Date.now();
+  const now = Date.now();
+  let total = 0, minD = Infinity, maxD = 0, stockMoved = 0;
+  ready.forEach(r=>{
+    const sale = {
+      id: S.saleIdSeq++, productId: r.pid, productName: r.name,
+      qty: r.qty, price: r.price, channel: r.channel, warehouse: r.warehouse, payment: r.payment,
+      staff: r.staff || S.currentRole, date: r.date,
+      updatedAt: now, updatedBy: S.currentRole, importBatch: batch
+    };
+    if(r.importRef) sale.importRef = r.importRef;
+    S.sales.push(sale);
+    if(st.deduct){
+      const p = S.products.find(x=>x.id===r.pid);
+      if(p){
+        if(!p.warehouses) p.warehouses = {};
+        p.warehouses[r.warehouse] = Math.max(0, (p.warehouses[r.warehouse]||0) - r.qty);
+        stockMoved += r.qty;
+      }
+    }
+    total += r.qty*r.price;
+    minD = Math.min(minD, r.date);
+    maxD = Math.max(maxD, r.date);
+  });
+  if(!S.salesImportMap) S.salesImportMap = {products:{}, locations:{}};
+  if(!S.salesImportMap.products) S.salesImportMap.products = {};
+  if(!S.salesImportMap.locations) S.salesImportMap.locations = {};
+  Object.entries(st.prodMap).forEach(([k,v])=>{ if(v) S.salesImportMap.products[k] = v; else delete S.salesImportMap.products[k]; });
+  Object.entries(st.locMap).forEach(([k,v])=>{ if(v) S.salesImportMap.locations[k] = v; else delete S.salesImportMap.locations[k]; });
+  pushAuditLog('sales.import', `${ready.length} sales from ${st.fileName} (${fmtTHB(total)})${st.deduct?` · stock -${stockMoved}`:' · stock not deducted'}`);
+  window.__si = null;
+  window.__salesFilter = 'range';
+  window.__salesRangeFrom = dateKey(new Date(minD));
+  window.__salesRangeTo = dateKey(new Date(maxD));
+  window.__salesMonthYear = '';
+  window.__salesShowMax = 200;
+  saveState(); closeModal(); renderPage();
+  toast(`Imported ${ready.length} sales · ${fmtTHB(total)}`,'success');
 }
 
 /* ---------- CALENDAR ---------- */
@@ -8434,6 +8934,9 @@ window.testTelegramConnection = testTelegramConnection;
 window.disconnectTelegram = disconnectTelegram;
 window.submitPassword = submitPassword; window.backToRoleSelect = backToRoleSelect;
 window.exportSalesExcel = exportSalesExcel;
+window.openSalesImport = openSalesImport; window.salesImportFile = salesImportFile;
+window.salesImportMapProduct = salesImportMapProduct; window.salesImportMapLoc = salesImportMapLoc;
+window.salesImportConfirm = salesImportConfirm; window.downloadSalesTemplate = downloadSalesTemplate;
 window.applySalesRange = applySalesRange; window.clearSalesFilter = clearSalesFilter;
 window.filterSaleProducts = filterSaleProducts; window.pickSaleProduct = pickSaleProduct;
 window.continueAi = continueAi;
