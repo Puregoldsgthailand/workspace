@@ -702,6 +702,9 @@ const FAVICON_DATA = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIA
 
 // ===== STATE & STORAGE =====
 const KEY = 'puregold_v2';
+const SYNC_KEY = 'puregold_sync';
+const SESSION_KEY = 'puregold_session';
+const STAFF_NAMES_KEY = 'puregold_staff_names';
 const DEFAULT_STATE = {
   "telegram": {
     "enabled": false,
@@ -717,17 +720,7 @@ const DEFAULT_STATE = {
     "lastSentAt": 0
   },
   "currentRole": null,
-  "passwords": {
-    "Manager": "25251325",
-    "Jump": "jump123",
-    "Carly": "carly123",
-    "Poona": "Pandora1997"
-  },
-  "employees": [
-    "Poona",
-    "Jump",
-    "Carly"
-  ],
+  "employees": [],
   "navLabels": {
     "dashboard": "Dashboard",
     "tasks": "Task Board",
@@ -787,1383 +780,30 @@ const DEFAULT_STATE = {
       ]
     }
   },
-  "tasks": [
-    {
-      "id": 5,
-      "title": "Follow-up: Deposit Refund from Chinatown",
-      "assignees": [
-        "Poona"
-      ],
-      "assignee": "Poona",
-      "priority": "mid",
-      "category": "Accountant",
-      "due": "2026-05-13",
-      "description": "",
-      "done": true,
-      "awaitingConfirm": false,
-      "createdAt": 1778573408486,
-      "updatedAt": 1778660734953,
-      "updatedBy": "Manager",
-      "markedDoneAt": 1778646229599,
-      "confirmedAt": 1778660734953,
-      "lastReminderAt": null
-    },
-    {
-      "id": 6,
-      "title": "K Fern: Marketing video production",
-      "assignees": [
-        "Poona",
-        "Jump",
-        "Carly"
-      ],
-      "assignee": "Poona",
-      "priority": "mid",
-      "category": "Marketing",
-      "due": "2026-05-13",
-      "description": "",
-      "done": false,
-      "awaitingConfirm": true,
-      "createdAt": 1778573457201,
-      "updatedAt": 1778660692456,
-      "updatedBy": "Poona",
-      "markedDoneAt": 1778660692456,
-      "confirmedAt": null,
-      "lastReminderAt": null
-    },
-    {
-      "id": 7,
-      "title": "Test New Gold ATM Software",
-      "assignees": [
-        "Jump",
-        "Carly"
-      ],
-      "assignee": "Jump",
-      "priority": "high",
-      "category": "Gold ATM",
-      "due": "2026-05-15",
-      "description": "",
-      "done": false,
-      "awaitingConfirm": false,
-      "createdAt": 1778573475779,
-      "updatedAt": 1778573475779,
-      "updatedBy": "Manager",
-      "markedDoneAt": null,
-      "confirmedAt": null,
-      "lastReminderAt": null
-    },
-    {
-      "id": 8,
-      "title": "Fix Gold ATM at BTS Phaya Thai",
-      "assignees": [
-        "Jump",
-        "Carly"
-      ],
-      "assignee": "Jump",
-      "priority": "mid",
-      "category": "General",
-      "due": "2026-05-17",
-      "description": "",
-      "done": false,
-      "awaitingConfirm": false,
-      "createdAt": 1778573490089,
-      "updatedAt": 1778573490089,
-      "updatedBy": "Manager",
-      "markedDoneAt": null,
-      "confirmedAt": null,
-      "lastReminderAt": null
-    },
-    {
-      "id": 9,
-      "title": "Re Stock Gold ATM at MBK Center",
-      "assignees": [
-        "Poona",
-        "Jump",
-        "Carly"
-      ],
-      "assignee": "Poona",
-      "priority": "mid",
-      "category": "Gold ATM",
-      "due": "2026-05-20",
-      "description": "",
-      "done": false,
-      "awaitingConfirm": false,
-      "createdAt": 1778573508307,
-      "updatedAt": 1778573508307,
-      "updatedBy": "Manager",
-      "markedDoneAt": null,
-      "confirmedAt": null,
-      "lastReminderAt": null
-    },
-    {
-      "id": 10,
-      "title": "Cleaning",
-      "assignees": [
-        "Poona",
-        "Jump",
-        "Carly"
-      ],
-      "assignee": "Poona",
-      "priority": "low",
-      "category": "General",
-      "due": "2026-05-13",
-      "description": "",
-      "done": true,
-      "awaitingConfirm": false,
-      "createdAt": 1778640028516,
-      "updatedAt": 1778663386680,
-      "updatedBy": "Manager",
-      "markedDoneAt": 1778660693805,
-      "confirmedAt": 1778663386680,
-      "lastReminderAt": null
-    }
-  ],
-  "shipments": [
-    {
-      "id": 2,
-      "name": "SG Shipment June",
-      "handlers": [
-        "Poona",
-        "Jump",
-        "Carly"
-      ],
-      "shipOutDate": "",
-      "deliveryDate": "",
-      "notes": "Incoming",
-      "status": "in_progress",
-      "checks": {
-        "p1": [
-          {
-            "t": "Prepare support documents",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Email shipping agent for clearance",
-            "d": false,
-            "s": ""
-          }
-        ],
-        "p2": [
-          {
-            "t": "Schedule receiving date",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Confirm 2+ staff present",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Record video count",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Generate report w/ Cert + SKU",
-            "d": false,
-            "s": ""
-          }
-        ],
-        "p3": [
-          {
-            "t": "Update POS system",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Update Gold ATM stock",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Update Lazada listings",
-            "d": false,
-            "s": ""
-          }
-        ],
-        "p4": [
-          {
-            "t": "Photograph products",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Write captions",
-            "d": false,
-            "s": ""
-          },
-          {
-            "t": "Schedule social posts",
-            "d": false,
-            "s": ""
-          }
-        ]
-      }
-    }
-  ],
-  "sales": [
-    {
-      "id": 4,
-      "productId": "PG101",
-      "productName": "1G Singapore Merlion Flyer gold bar 99.99",
-      "qty": 1,
-      "price": 6668,
-      "channel": "ATM",
-      "warehouse": "MBK Center",
-      "payment": "Card",
-      "staff": "Manager",
-      "date": 1777624020000,
-      "updatedAt": 1778574628858,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 5,
-      "productId": "PS511",
-      "productName": "5G Elephant Silver Medallion 999",
-      "qty": 1,
-      "price": 1690,
-      "channel": "ATM",
-      "warehouse": "MBK Center",
-      "payment": "Card",
-      "staff": "Manager",
-      "date": 1777624200000,
-      "updatedAt": 1778574660530,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 6,
-      "productId": "PS511",
-      "productName": "5G Elephant Silver Medallion 999",
-      "qty": 1,
-      "price": 1690,
-      "channel": "ATM",
-      "warehouse": "MBK Center",
-      "payment": "Card",
-      "staff": "Manager",
-      "date": 1777624320000,
-      "updatedAt": 1778574790210,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 7,
-      "productId": "PS206",
-      "productName": "2G Muay Thai Silver Bar 999",
-      "qty": 1,
-      "price": 1328,
-      "channel": "ATM",
-      "warehouse": "MBK Center",
-      "payment": "Card",
-      "staff": "Manager",
-      "date": 1777883580000,
-      "updatedAt": 1778574824052,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 8,
-      "productId": "PS206",
-      "productName": "2G Muay Thai Silver Bar 999",
-      "qty": 1,
-      "price": 1330,
-      "channel": "ATM",
-      "warehouse": "Central Pattaya",
-      "payment": "Thai QR",
-      "staff": "Manager",
-      "date": 1777883580000,
-      "updatedAt": 1778574857384,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 9,
-      "productId": "PS206",
-      "productName": "2G Muay Thai Silver Bar 999",
-      "qty": 1,
-      "price": 1310,
-      "channel": "ATM",
-      "warehouse": "Central Pattaya",
-      "payment": "Thai QR",
-      "staff": "Manager",
-      "date": 1778056440000,
-      "updatedAt": 1778574901943,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 10,
-      "productId": "PS511",
-      "productName": "5G Elephant Silver Medallion 999",
-      "qty": 1,
-      "price": 1750,
-      "channel": "ATM",
-      "warehouse": "Central Pattaya",
-      "payment": "Card",
-      "staff": "Manager",
-      "date": 1778142900000,
-      "updatedAt": 1778574951550,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 11,
-      "productId": "PG104",
-      "productName": "1G Singapore Merlion Fountain gold bar 99.99",
-      "qty": 1,
-      "price": 6739,
-      "channel": "ATM",
-      "warehouse": "MBK Center",
-      "payment": "Card",
-      "staff": "Manager",
-      "date": 1778315700000,
-      "updatedAt": 1778574989359,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 12,
-      "productId": "PS206",
-      "productName": "2G Muay Thai Silver Bar 999",
-      "qty": 1,
-      "price": 1410,
-      "channel": "ATM",
-      "warehouse": "MBK Center",
-      "payment": "Thai QR",
-      "staff": "Manager",
-      "date": 1778402160000,
-      "updatedAt": 1778575015385,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 13,
-      "productId": "PG208",
-      "productName": "2G Muay Thai Gold Bar 99.99",
-      "qty": 1,
-      "price": 13478,
-      "channel": "ATM",
-      "warehouse": "Central Pattaya",
-      "payment": "Thai QR",
-      "staff": "Manager",
-      "date": 1778402160000,
-      "updatedAt": 1778575047007,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 14,
-      "productId": "PGC102",
-      "productName": "Orchid charm 1,02g gold 99.99",
-      "qty": 1,
-      "price": 8737,
-      "channel": "Online",
-      "warehouse": "Online Warehouse",
-      "payment": "",
-      "staff": "Manager",
-      "date": 1778575020000,
-      "updatedAt": 1778575080675,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 15,
-      "productId": "PG130",
-      "productName": "1G Eternity (Heng) gold bar 99.99",
-      "qty": 1,
-      "price": 6934,
-      "channel": "Online",
-      "warehouse": "Online Warehouse",
-      "payment": "",
-      "staff": "Manager",
-      "date": 1778575080000,
-      "updatedAt": 1778575097843,
-      "updatedBy": "Manager"
-    },
-    {
-      "id": 16,
-      "productId": "PG114",
-      "productName": "1G Lotus gold bar 99.99",
-      "qty": 1,
-      "price": 6934,
-      "channel": "Online",
-      "warehouse": "Online Warehouse",
-      "payment": "",
-      "staff": "Manager",
-      "date": 1778575080000,
-      "updatedAt": 1778575109056,
-      "updatedBy": "Manager"
-    }
-  ],
-  "products": [
-    {
-      "id": "PG127",
-      "name": "1G Mandarin Orange gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 3,
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PG209",
-      "name": "2G Thai Milk Tea Gold Bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 9,
-        "Central Bangna": 5,
-        "MBK Center": 3,
-        "Reserve Stock": 5,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS513",
-      "name": "5G Mother's Kiss Silver Medallion 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 1
-      }
-    },
-    {
-      "id": "PG132",
-      "name": "1G 2023 Hari Raya (Costume) gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 1,
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PG211",
-      "name": "2G Mango Sticky Rice Gold Bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "MBK Center": 5,
-        "Reserve Stock": 5,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PG133",
-      "name": "1G Golden Rooster gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 4,
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PG213",
-      "name": "2G Golden Tiger gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 10
-      }
-    },
-    {
-      "id": "PG205",
-      "name": "2G Pineapple (Series 1) gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Reserve Stock": 2
-      }
-    },
-    {
-      "id": "KC203",
-      "name": "2G SG Merlion Fountain Silver Bar Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Online Warehouse": 5,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 5,
-        "Reserve Stock": 2,
-        "Central Pattaya": 5
-      }
-    },
-    {
-      "id": "PG131",
-      "name": "1G Patience (Ren) gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PG114",
-      "name": "1G Lotus gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 12,
-        "Central Bangna": 2,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 2,
-        "Reserve Stock": 1,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS515",
-      "name": "5G Lotus Silver Bar 999",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 9
-      }
-    },
-    {
-      "id": "PS207",
-      "name": "2G Thai Milk Tea Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 16,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 2,
-        "Reserve Stock": 5,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PG119",
-      "name": "1G 2021 Spring Gold Bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 20,
-        "MBK Center": 1,
-        "Reserve Stock": 5,
-        "Central Pattaya": 2
-      }
-    },
-    {
-      "id": "PG135",
-      "name": "1G Graduation gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "BTS Phaya Thai": 2,
-        "Online Warehouse": 2,
-        "Reserve Stock": 3
-      }
-    },
-    {
-      "id": "PS508",
-      "name": "5G Singapore Merlion Sea Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 9,
-        "Reserve Stock": 5,
-        "Central Pattaya": 4,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PG105",
-      "name": "1G Marina Bay Sand gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 13,
-        "Central Bangna": 4,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 5,
-        "Reserve Stock": 15,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PG501",
-      "name": "5G Tuk Tuk Gold Medallion 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 13,
-        "Reserve Stock": 2
-      }
-    },
-    {
-      "id": "PS509",
-      "name": "5G Tuk Tuk Silver Medallion 999",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 20,
-        "BTS Phaya Thai": 1,
-        "Reserve Stock": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS514",
-      "name": "5G Golden Horse (Series 3) Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 10
-      }
-    },
-    {
-      "id": "KC202",
-      "name": "2G Thai Milk Tea Silver Bar Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Online Warehouse": 7,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 3,
-        "Reserve Stock": 5,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "KC205",
-      "name": "2G Li Yue Long Men Silver Bar Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Online Warehouse": 5,
-        "BTS Phaya Thai": 2
-      }
-    },
-    {
-      "id": "PG109",
-      "name": "1G Small Rose gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 11,
-        "Central Bangna": 1,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 1,
-        "Reserve Stock": 2,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PG113",
-      "name": "1G Mangosteen gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Central Bangna": 2
-      }
-    },
-    {
-      "id": "PS506",
-      "name": "5G Singapore Merlion Flyer Silver Medallion 999",
-      "type": "Silver",
-      "warehouses": {
-        "Central Bangna": 1,
-        "Reserve Stock": 3
-      }
-    },
-    {
-      "id": "PG103",
-      "name": "1G Singapore Orchid Series 1 gold bar",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 16,
-        "Central Bangna": 2,
-        "MBK Center": 2,
-        "Reserve Stock": 10,
-        "Central Pattaya": 4,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS212",
-      "name": "2G Durian (Series 2) Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 10
-      }
-    },
-    {
-      "id": "PS501",
-      "name": "5G Tulip Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "KC204",
-      "name": "2G SG Marina Bay Sands Silver Bar Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "BTS Phaya Thai": 2,
-        "MBK Center": 5,
-        "Online Warehouse": 2,
-        "Reserve Stock": 2,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PS213",
-      "name": "2G Gyeongbokgung Palace Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 5
-      }
-    },
-    {
-      "id": "PG112",
-      "name": "1G Golden Horse gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 19,
-        "Central Bangna": 2,
-        "Reserve Stock": 1,
-        "Central Pattaya": 4,
-        "The Mall Ngamwongwan": 3
-      }
-    },
-    {
-      "id": "PG125",
-      "name": "1G Pineapple (Series 3) gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Central Bangna": 2,
-        "Online Warehouse": 1,
-        "Reserve Stock": 2
-      }
-    },
-    {
-      "id": "PS211",
-      "name": "2G Mango Sticky Rice Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 10,
-        "MBK Center": 5,
-        "Reserve Stock": 5,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS102",
-      "name": "1G 2023 Hari Raya (Costume) Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 1
-      }
-    },
-    {
-      "id": "PS505",
-      "name": "5G Dolphin Silver Medallion 999",
-      "type": "Silver",
-      "warehouses": {
-        "Reserve Stock": 2
-      }
-    },
-    {
-      "id": "PG130",
-      "name": "1G Eternity (Heng) gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 0,
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PG101",
-      "name": "1G Singapore Merlion Flyer gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 15,
-        "Central Bangna": 3,
-        "MBK Center": 2,
-        "Reserve Stock": 10,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PG122",
-      "name": "1G Big Rose (S2) gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 1,
-        "Central Bangna": 1,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 2,
-        "Reserve Stock": 2,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PG212",
-      "name": "2G SG Marina Bay Sands gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 10
-      }
-    },
-    {
-      "id": "PG503",
-      "name": "5G Father's Love Gold Medallion 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Central Bangna": 1
-      }
-    },
-    {
-      "id": "PG134",
-      "name": "1G Singapore Merlion Sea gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 12,
-        "MBK Center": 5,
-        "Reserve Stock": 5,
-        "Central Pattaya": 4,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PG005",
-      "name": "Puregold 0.5g Daisy gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 7
-      }
-    },
-    {
-      "id": "PG137",
-      "name": "1G Vietnamese gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 10
-      }
-    },
-    {
-      "id": "PG136",
-      "name": "1G Korean Pine Tree gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 10
-      }
-    },
-    {
-      "id": "PS214",
-      "name": "2G SG Merlion Fountain Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 9
-      }
-    },
-    {
-      "id": "PGC102",
-      "name": "Orchid charm 1,02g gold 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 4
-      }
-    },
-    {
-      "id": "PG208",
-      "name": "2G Muay Thai Gold Bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 6,
-        "Central Bangna": 5,
-        "MBK Center": 3,
-        "Reserve Stock": 5,
-        "Central Pattaya": 4,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "KC206",
-      "name": "2G Yi Fan Feng Shun Silver Bar Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Central Bangna": 2,
-        "Online Warehouse": 1,
-        "Reserve Stock": 1,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PS502",
-      "name": "5G Pineapple (Series 1) Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Central Bangna": 2,
-        "Reserve Stock": 3
-      }
-    },
-    {
-      "id": "PS101",
-      "name": "1G Rambutan Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 1,
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "KC501",
-      "name": "5G Love is Patient Silver Medallion Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Online Warehouse": 4,
-        "Central Bangna": 1,
-        "BTS Phaya Thai": 2
-      }
-    },
-    {
-      "id": "PG505",
-      "name": "5G Big Rose gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Reserve Stock": 2
-      }
-    },
-    {
-      "id": "PG104",
-      "name": "1G Singapore Merlion Fountain gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 22,
-        "Central Bangna": 3,
-        "BTS Phaya Thai": 1,
-        "MBK Center": 2,
-        "Reserve Stock": 10,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS202",
-      "name": "2G Singapore National Flower Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Reserve Stock": 3
-      }
-    },
-    {
-      "id": "PG138",
-      "name": "1G 2021 Autumn gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 10
-      }
-    },
-    {
-      "id": "PS503",
-      "name": "5G Big Rose (Series 2) Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Central Bangna": 1
-      }
-    },
-    {
-      "id": "PS206",
-      "name": "2G Muay Thai Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Online Warehouse": 8,
-        "BTS Phaya Thai": 1,
-        "MBK Center": 0,
-        "Reserve Stock": 5,
-        "Central Pattaya": 2,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "KC502",
-      "name": "5G Tuk Tuk Silver Medallion Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Online Warehouse": 9,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 5,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "KC511",
-      "name": "5G Elephant Silver Medallion Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Online Warehouse": 3,
-        "MBK Center": 5,
-        "Reserve Stock": 2,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS203",
-      "name": "2G Singapore Orchid (Series 1) Silver Bar 999",
-      "type": "Silver",
-      "warehouses": {
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PG124",
-      "name": "1G Tulip gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 11,
-        "Central Bangna": 1,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 4,
-        "Reserve Stock": 2,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PG111",
-      "name": "1G Durian gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 9,
-        "Central Bangna": 1,
-        "Reserve Stock": 5,
-        "Central Pattaya": 4,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PG210",
-      "name": "2G Singapore Merlion Sea gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 10,
-        "MBK Center": 4,
-        "Reserve Stock": 5,
-        "Central Pattaya": 5
-      }
-    },
-    {
-      "id": "KC201",
-      "name": "2G Muay Thai Silver Bar Keychain",
-      "type": "Keychain",
-      "warehouses": {
-        "Online Warehouse": 5,
-        "BTS Phaya Thai": 2,
-        "MBK Center": 5,
-        "Reserve Stock": 5,
-        "Central Pattaya": 5,
-        "The Mall Ngamwongwan": 5
-      }
-    },
-    {
-      "id": "PS507",
-      "name": "5G Singapore Flyer Silver Medallion 999",
-      "type": "Silver",
-      "warehouses": {
-        "Central Bangna": 5,
-        "Reserve Stock": 2,
-        "The Mall Ngamwongwan": 4
-      }
-    },
-    {
-      "id": "PG106",
-      "name": "1G Singapore Supertree gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Central Bangna": 5,
-        "BTS Phaya Thai": 1,
-        "MBK Center": 3,
-        "Online Warehouse": 2,
-        "Reserve Stock": 4,
-        "Central Pattaya": 4
-      }
-    },
-    {
-      "id": "PG129",
-      "name": "1G Cherry Blossom gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PG115",
-      "name": "1G Sunflower gold bar 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Central Bangna": 2,
-        "BTS Phaya Thai": 1,
-        "Online Warehouse": 1,
-        "Reserve Stock": 2
-      }
-    },
-    {
-      "id": "PGC101",
-      "name": "Singapore Merlion charm 1,18g gold 99.99",
-      "type": "Gold",
-      "warehouses": {
-        "Online Warehouse": 2,
-        "Reserve Stock": 1
-      }
-    },
-    {
-      "id": "PS511",
-      "name": "5G Elephant Silver Medallion 999",
-      "type": "Silver",
-      "warehouses": {
-        "MBK Center": 1,
-        "Reserve Stock": 5,
-        "Central Pattaya": 1,
-        "The Mall Ngamwongwan": 5
-      }
-    }
-  ],
-  "atms": [
-    {
-      "id": 1,
-      "name": "MBK Center",
-      "status": "online",
-      "stock": 0,
-      "lastCheck": 1778575316434,
-      "paymentMethods": [
-        "Goldpay.sg",
-        "Card",
-        "Thai QR"
-      ]
-    },
-    {
-      "id": 2,
-      "name": "Central Pattaya",
-      "status": "online",
-      "stock": 0,
-      "lastCheck": 1778575322065,
-      "paymentMethods": [
-        "Goldpay.sg",
-        "Card",
-        "Thai QR"
-      ]
-    },
-    {
-      "id": 3,
-      "name": "Central Bangna",
-      "status": "online",
-      "stock": 0,
-      "lastCheck": 1778575326862,
-      "paymentMethods": [
-        "Goldpay.sg",
-        "Card",
-        "Thai QR"
-      ]
-    },
-    {
-      "id": 4,
-      "name": "BTS Phaya Thai",
-      "status": "maintenance",
-      "stock": 0,
-      "lastCheck": 1778575332228,
-      "paymentMethods": [
-        "Goldpay.sg",
-        "Card",
-        "Thai QR"
-      ]
-    },
-    {
-      "id": 5,
-      "name": "The Mall Ngamwongwan",
-      "status": "online",
-      "stock": 0,
-      "lastCheck": 1778575336324,
-      "paymentMethods": [
-        "Goldpay.sg",
-        "Card",
-        "Thai QR"
-      ]
-    }
-  ],
-  "ideas": [
-    {
-      "id": 1,
-      "title": "Loyalty point system for Gold ATM users",
-      "body": "Customers accumulate points per gram purchased, redeem for discount on next purchase.",
-      "author": "Poona",
-      "votes": [
-        "Manager",
-        "Jump"
-      ],
-      "date": 1778138554720
-    }
-  ],
-  "learningModules": [
-    {
-      "id": 1,
-      "title": "Restock Gold ATM",
-      "desc": "Prepare, pack, deliver, and update stock for Gold ATM units at shopping malls.",
-      "steps": [
-        { "title": "Prepare Product List", "desc": "Check the Gold ATM product list. Each row holds a maximum of 5 pcs. Review current availability for each row and calculate restocking quantity to reach max 5 pcs per row.", "tip": "Print out the list showing: Available | Restock Qty | Total for each row." },
-        { "title": "Prepare Stock at Office", "desc": "Gather gold / silver / keychains as per the printed list. Gold & keychains → Box + Pouch + Bag. Silver → Pouch + Bag only.", "tip": "Attach the correct Name + Barcode label on each box, matching the gold certificate." },
-        { "title": "Arrive at Gold ATM Location", "desc": "Travel to the mall with all packed stock. Load each item into the correct slot, matching product placement with the printed product list.", "tip": "Double-check that each row slot matches the correct product code before closing the machine." },
-        { "title": "Update Stock in System", "desc": "After physical restocking, log in to the Gold ATM system and update the newest stock quantities to reflect what was loaded.", "tip": "Ensure system counts match the physical restock — discrepancies must be flagged immediately." },
-        { "title": "Submit Stock Movement Report", "desc": "Complete and submit the Stock Movement Report to the Accountant after every restock visit.", "tip": "Include date, location, product codes, quantities added, and total per row." }
-      ]
-    },
-    {
-      "id": 2,
-      "title": "Move Gold ATM",
-      "desc": "Relocate a Gold ATM to a new mall location — permits, logistics, and setup.",
-      "steps": [
-        { "title": "Contact Shipping Agent", "desc": "Reach out to the shipping agent via Work Transport or the designated Line group. Confirm appointment date and time for the move.", "tip": "Book as early as possible — mall logistics windows can be limited." },
-        { "title": "Handle Permits", "desc": "Inform AIA East Gateway Bangna about the move-out and obtain the required permit. If the new location requires a move-in permit, submit that application as well.", "tip": "Allow extra time for permit approvals — some locations require 3–5 business days." },
-        { "title": "Assign Staff Roles", "desc": "Two staff members are required: one stationed at the office / pickup point and one waiting at the new location to receive the machine.", "tip": "Keep both staff in contact via Line throughout the move." },
-        { "title": "Setup & Document", "desc": "Once the Gold ATM arrives, open the machine and run a full test. Restock with inventory.", "tip": "Take photos and video of the Gold ATM in its new location for records and marketing." }
-      ]
-    },
-    {
-      "id": 3,
-      "title": "Send Gold to Brinks",
-      "desc": "Securely prepare and hand over gold inventory to Brinks courier service.",
-      "steps": [
-        { "title": "Prepare Documents & Confirm", "desc": "Create the Invoice and Packing List for the shipment. Send an email to Brinks to confirm the pickup date, time, and location.", "tip": "Keep a copy of all documents before handing over." },
-        { "title": "Pack Gold & Wait for Courier", "desc": "Pack each gold item securely in a box. Label each box clearly with the receiver's name. Have everything ready before the Brinks courier arrives.", "tip": "Do not leave packed gold unattended. Keep in a secure area until pickup." },
-        { "title": "Complete Handover", "desc": "When the Brinks courier arrives, fill in the required handover form. Take a photo of the courier, packages, and signed form for your records.", "tip": "Submit handover documentation to the Accountant after pickup is complete." }
-      ]
-    },
-    {
-      "id": 4,
-      "title": "Receive Gold from SG",
-      "desc": "Receive, photograph, sort, pack, log, and report incoming gold from Singapore.",
-      "steps": [
-        { "title": "Photo & Video on Arrival", "desc": "As soon as the gold shipment arrives, take photos and video of all items — still in packaging — before opening or sorting anything.", "tip": "This protects against damage or shortage claims. Capture every box and seal." },
-        { "title": "Sort & Secure", "desc": "Separate each product type: pack 1 product per pack. Place all packs into the safe box once sorted.", "tip": "Take a photo of the organized safe box contents after packing." },
-        { "title": "Update Systems", "desc": "Log the received inventory into POS Pancake and the Internal Workspace. Ensure quantities, product names, and codes are accurate.", "tip": "Update both systems before end of business day of receipt." },
-        { "title": "Inform Accountant", "desc": "Notify the Accountant that the shipment has been received. Send all supporting documents: photos, packing list, and any shipping paperwork.", "tip": "Keep a copy of all documents in the shared drive / Internal Workspace." }
-      ]
-    }
-  ],
-  "libraryArticles": [
-    {
-      "id": 1,
-      "title": "How to handle Lazada order",
-      "category": "Sales",
-      "body": "1. Receive order from Lazada Seller Center\n2. Verify payment & buyer info\n3. Print order shipping label\n4. Pack with sealed\n5. Update Ready to ship \n6. Drop at Lazada drop off point (nearest: Lotus Udomsuk)\n7. Record sale in this system",
-      "author": "Manager",
-      "date": 1777965754720,
-      "tags": [
-        "lazada",
-        "order",
-        "ship"
-      ]
-    },
-    {
-      "id": 2,
-      "title": "Daily Gold ATM check routine",
-      "category": "Operations",
-      "body": "Every visit:\n1. Check machine status (online/offline)\n2. Test each payment method (Goldpay.sg, Card, Thai QR)\n3. Check stock vs. system\n4. Inspect camera footage for incidents\n5. Restock low items",
-      "author": "Manager",
-      "date": 1778311354720,
-      "tags": [
-        "gold atm",
-        "daily"
-      ]
-    }
-  ],
-  "caseStudies": [
-    {
-      "id": 1,
-      "title": "Customer reports gold / silver bar missing from sealed package (Online orders only)",
-      "severity": "medium",
-      "situation": "The item is still inside the sealed packaging, just shifted during shipping",
-      "steps": "Step 1 — Receive the complaint\nCustomer contacts Puregold to report that the gold or silver bar appears to be missing from their package upon delivery.\nStep 2 — Request a photo or video\nAsk the customer to send a photo or short video of the package showing the sealed blister pack as received. This is important to confirm the pack has not been opened or tampered with.\n\nIf the pack has already been opened or shows signs of tampering → do not proceed with this script. Escalate to management immediately.\nIf the pack is still fully sealed → proceed to Step 3.\n\nStep 3 — Reassure the customer (approved script)\n\n\"Thank you for reaching out and I completely understand your concern. Please rest assured — your gold / silver bar has not been lost. What has happened is that during shipping, the bar may have shifted slightly inside the sealed blister packaging. The item is still safely inside the pack. This can occasionally happen due to movement during transportation and I will guide you through a very simple fix right now.\"\n\nWhat NOT to say:\n\nNever say \"the packaging is faulty\" — this raises unnecessary alarm\nNever say \"this happens a lot\" — damages brand confidence\nNever imply the product may actually be missing until confirmed\n\n\nStep 4 — Guide the customer to open the blister pack\n\n\"Please take your blister pack and gently peel open the glued edge — you do not need to tear it, just carefully separate the sealed side. Once it is open, you will be able to see and feel the bar inside. It has simply moved to the side or corner during transit.\"\n\nStep 5 — Guide the customer to reposition and reseal\n\n\"Once you can see the bar, gently move it back to the centre of the blister pack so it sits properly in the display position. Then press the glued edges firmly back together and hold for a few seconds to reseal. Your product is fully intact and the bar is genuine — this step does not affect the gold / silver in any way.\"\n\nStep 6 — Confirm with the customer\nAsk the customer to confirm the bar is now correctly positioned and the pack is resealed.\n\n\"Could you confirm the bar is now back in place and the pack is closed? I want to make sure everything looks perfect before we close this off.\"\n\nIf the customer confirms all is well → close the case warmly.\nIf the customer says the bar is genuinely not inside → escalate to management immediately for investigation.\n\nHow to say sorry: \n\"I'm so glad that's all sorted! Once again, I sincerely apologise for the inconvenience and any worry this may have caused. We take great pride in the quality of every Puregold product and we will be looking at how we can improve our packaging to make sure this doesn't happen again. Thank you so much for your understanding, [Name] — we truly value your support. 🙏\"",
-      "author": "Manager",
-      "date": 1777706554720,
-      "tags": [
-        "fraud",
-        "gold atm",
-        "dispute",
-        "lazada"
-      ]
-    },
-    {
-      "id": 2,
-      "title": "Camera offline during business hours",
-      "severity": "high",
-      "situation": "Camera",
-      "steps": "Camera",
-      "author": "Manager",
-      "date": 1778138554720,
-      "tags": [
-        "atm",
-        "urgent",
-        "camera"
-      ]
-    },
-    {
-      "title": "Customer paid but machine did not dispense item [ LIFT ISSUE]",
-      "severity": "high",
-      "situation": "CASE 1 — Lift did not move",
-      "steps": "Step 1 — Receive the complaint\nAsk the customer to provide a payment slip or a photo of the machine screen. Note the payment method used and advise the customer to wait for a callback while you check with the operations team.\nStep 2 — Check the Gold ATM system\nLog in to the Gold ATM system website immediately and review the transaction status.\n\nIf the system shows Shipment Unsuccessful → inform the customer a refund will be processed (go to Step 4).\nIf the system shows Not Paid → proceed to Step 3 to verify with the payment gateway.\n\nStep 3 — Check the payment gateway (Pay Solution / Ksher)\nLog in to the relevant payment gateway and search for the transaction.\n\nIf the transaction is found → the customer's payment was successful but the Gold ATM did not receive the signal. Inform the customer a refund will be processed (go to Step 4).\nIf the transaction is not found → the issue is on the customer's side. Ask the customer to contact their bank for clarification.\n\nStep 4 — Process the refund\nNotify Carly / Nicky to proceed with the refund and inform the customer of the next steps and expected timeline.\nStep 5 — Document the incident\nSubmit the incident report and all supporting documents to the accountant for case memo records.",
-      "tags": [
-        "gold atm",
-        "error",
-        "unsuccessful",
-        "urgent",
-        "payment"
-      ],
-      "author": "Manager",
-      "date": 1778575567505,
-      "id": 3
-    },
-    {
-      "title": "Customer paid but item not dispensed [ ITEM JAMMED]",
-      "severity": "high",
-      "situation": "CASE 2 — Item jammed inside machine",
-      "steps": "Step 1 — Receive the complaint (both cases)\nAsk the customer for a payment slip or screen photo. Note the payment method and advise them to wait for a callback while you investigate.\nStep 2 — Check the camera footage (both cases)\nLog in to the Gold ATM camera system and review the footage to identify exactly what happened.\nIf camera shows the lift moved and picked up the item but item did not come out\nStep 3 — Inform the customer (approved script — use exactly)\n\"I have checked and confirmed that your payment was received successfully. Unfortunately there was an internal dispensing interruption . We sincerely apologise for the inconvenience. A full refund has already been arranged for you and you will receive it within [X business days]. Thank you so much for your patience.\"\nTwo things to never say to the customer:\n* Never say \"lift jam\" or \"jam\"\n* Never say \"machine broken\" or \"hardware issue\"\nStep 5 — Process the refund Notify Carly / Nicky to proceed with the full refund immediately.\nStep 6 — Document the incident Submit the incident report and supporting documents to the accountant for case memo records.\nStep 7 — On-site inspection Visit the Gold ATM as soon as possible. When at the machine, should:\n* Check if the item is still inside and retrieve it safely\n* Identify where and why the obstruction occurred\n* Take clear photos of the machine interior and the jam position before touching anything\n* Note any error codes shown on the machine display\nStep 8 — Contact the Chinese technical team Share all findings, photos, and error details with the Chinese technical team for assessment and repair instructions. Do not attempt a major fix without their guidance.",
-      "tags": [
-        "gold atm",
-        "error",
-        "unsuccessful",
-        "urgent",
-        "payment"
-      ],
-      "author": "Manager",
-      "date": 1778575719474,
-      "id": 4
-    }
-  ],
-  "officeSchedule": {
-    "2026-05-11": [
-      "Carly"
-    ],
-    "2026-05-05": [
-      "Poona",
-      "Jump",
-      "Carly"
-    ],
-    "2026-05-06": [
-      "Poona",
-      "Carly"
-    ],
-    "2026-05-07": [
-      "Jump",
-      "Carly"
-    ],
-    "2026-05-13": [
-      "Poona",
-      "Jump",
-      "Carly"
-    ]
-  },
+  "tasks": [],
+  "shipments": [],
+  "sales": [],
+  "products": [],
+  "atms": [],
+  "ideas": [],
+  "learningModules": [],
+  "libraryArticles": [],
+  "caseStudies": [],
+  "officeSchedule": {},
   "officeOutDays": {},
   "customEvents": {},
-  "salesGuideOnline": "1. Receive order from Lazada Seller Center\n2. Verify payment & buyer info\n3. Print order shipping label\n4. Pack with sealed\n5. Update Ready to ship (For Lazada order only)\n6. Send to shipping agent for website order. Drop at Lazada drop off point nearest: Lotus Udomsuk for Lazada order\n7. Record sale in this system",
-  "salesGuideAtm": "1. Customer selects product at ATM machine\n2. Customer pays via Goldpay.sg / Card / Thai QR\n3. ATM dispenses sealed product + certificate\n4. Daily — staff visits ATM to:\n   • Check Gold ATM status\n   • Check stock available\n   • Check camera / log\n5. Record sales in this system per location & payment method.",
+  "salesGuideOnline": "",
+  "salesGuideAtm": "",
   "salesGuideOnlineTitle": "Lazada / Website",
   "salesGuideAtmTitle": "Gold ATM",
   "notifications": [],
-  "mediaFolders": [
-    {
-      "name": "Product Photos",
-      "link": "https://drive.google.com/drive/folders/1vzsH7ms37o_usFuuZwQOS6rJgPj-OHJS",
-      "count": "120+ files"
-    },
-    {
-      "name": "Marketing Videos",
-      "link": "https://drive.google.com/drive/folders/1TV6BlLoSYlWYim_4XmTvrBIiOLMeugwq?usp=sharing",
-      "count": "24 files"
-    }
-  ],
+  "mediaFolders": [],
   "goldPriceTHB": 0,
   "silverPriceTHB": 0,
   "goldPriceUSD": 0,
   "silverPriceUSD": 0,
-  "usdToThb": 36.5,
+  "usdToThb": 0,
   "lastPriceUpdate": 0,
-  "geminiApiKey": "",
   "cloudSync": {
     "enabled": false,
     "binId": "",
@@ -2173,14 +813,8 @@ const DEFAULT_STATE = {
   },
   "aiHistory": [],
   "auditLog": [],
-  "passwordChangedAt": {
-    "Poona": 1778577429748
-  },
-  "lastBackupAt": 0,
-  "backups": [],
   "ideaIdSeq": 2,
   "taskIdSeq": 11,
-  "saleIdSeq": 17,
   "shipmentIdSeq": 3,
   "atmIdSeq": 6,
   "libraryIdSeq": 3,
@@ -2203,7 +837,6 @@ const APP_CONFIG = {
     binId: 'supabase',
     accessKey: 'supabase',
   },
-  geminiApiKey: 'AIzaSyBRIY23TdFd9CaSFhBSMIdKY3mjYROT6o0',
 };
 
 // Initialize Supabase client (loaded from CDN in <head>)
@@ -2235,38 +868,27 @@ function applyAppConfig(state){
       lastPushAt: prevLastPushAt,
     };
   }
-  if(typeof APP_CONFIG !== 'undefined' && APP_CONFIG.geminiApiKey){
-    state.geminiApiKey = APP_CONFIG.geminiApiKey;
-  }
+  delete state.geminiApiKey;
+  delete state.passwords;
   return state;
 }
 
 // App version — bumped whenever we need to invalidate stale localStorage on user devices
-const APP_VERSION = '5.18';
+const APP_VERSION = '6.0';
 const VERSION_KEY = 'puregold_app_version';
 
 let S = loadState();
 function loadState(){
   try{
-    // === Version migration: if old version (or none), reset globalUpdatedAt to force fresh cloud pull ===
-    // This avoids the "phone with stale data pushes back over cloud" rollback bug after deploy.
     const storedVersion = localStorage.getItem(VERSION_KEY);
     const isUpgrade = storedVersion !== APP_VERSION;
     if(isUpgrade){
-      console.log('[Migration] App version changed from', storedVersion || '(none)', 'to', APP_VERSION, '— resetting sync timestamps to force cloud pull');
+      console.log('[Migration] App version changed from', storedVersion || '(none)', 'to', APP_VERSION, '— clearing local cache');
       try{
-        const oldRaw = localStorage.getItem(KEY);
-        if(oldRaw){
-          const oldData = JSON.parse(oldRaw);
-          // Force this device to be treated as "never saved" so it never overwrites cloud
-          oldData.globalUpdatedAt = 0;
-          if(oldData.cloudSync){
-            oldData.cloudSync.lastSyncAt = 0;
-            oldData.cloudSync.lastPushAt = 0;
-          }
-          localStorage.setItem(KEY, JSON.stringify(oldData));
-        }
-      }catch(e){ console.warn('Migration failed (will use fresh state):', e); }
+        localStorage.removeItem(KEY);
+        localStorage.removeItem(SYNC_KEY);
+        localStorage.removeItem(SESSION_KEY);
+      }catch(e){}
       localStorage.setItem(VERSION_KEY, APP_VERSION);
     }
 
@@ -2275,11 +897,6 @@ function loadState(){
     const parsed = JSON.parse(raw);
     const merged = {...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed};
     // Make sure new fields exist
-    if(!merged.passwords) merged.passwords = JSON.parse(JSON.stringify(DEFAULT_STATE.passwords));
-    // Ensure all employees have passwords
-    merged.employees.forEach(e=>{
-      if(!merged.passwords[e]) merged.passwords[e] = e.toLowerCase()+'123';
-    });
     // Ensure ATMs have payment methods
     merged.atms.forEach(a=>{
       if(!a.paymentMethods) a.paymentMethods = ['Goldpay.sg','Card','Thai QR'];
@@ -2298,9 +915,6 @@ function loadState(){
         !(m.role === 'bot' && typeof m.text === 'string' && m.text.startsWith('Hi null'))
       );
     }
-    if(!merged.passwordChangedAt) merged.passwordChangedAt = {};
-    if(merged.lastBackupAt===undefined) merged.lastBackupAt = 0;
-    if(!merged.backups) merged.backups = [];
     // Always recompute ID sequences to be safe (handles imports, cloud sync of partial data, etc.)
     const safeMax = (arr) => arr && arr.length ? Math.max(...arr.map(x=>x.id||0))+1 : 1;
     if(!merged.libraryIdSeq || merged.libraryIdSeq <= safeMax(merged.libraryArticles)-1)
@@ -2334,8 +948,6 @@ function loadState(){
       merged.caseIdSeq = safeMax(merged.caseStudies);
     if(!merged.taskIdSeq || merged.taskIdSeq <= safeMax(merged.tasks)-1)
       merged.taskIdSeq = safeMax(merged.tasks);
-    if(!merged.saleIdSeq || merged.saleIdSeq <= safeMax(merged.sales)-1)
-      merged.saleIdSeq = safeMax(merged.sales);
     if(!merged.shipmentIdSeq || merged.shipmentIdSeq <= safeMax(merged.shipments)-1)
       merged.shipmentIdSeq = safeMax(merged.shipments);
     if(!merged.atmIdSeq || merged.atmIdSeq <= safeMax(merged.atms)-1)
@@ -2429,291 +1041,216 @@ function pushAuditLog(action, detail){
   if(S.auditLog.length > 500) S.auditLog = S.auditLog.slice(-500);
 }
 
-// ===== Auto weekly backup =====
-function checkAutoBackup(){
-  if(!S.lastBackupAt) S.lastBackupAt = 0;
-  if(!S.backups) S.backups = [];
-  const oneWeek = 7 * 24 * 60 * 60 * 1000;
-  if(Date.now() - S.lastBackupAt < oneWeek) return false;
+const LOCAL_ONLY_KEYS = new Set(['aiHistory','currentRole','cloudSync','backups','geminiApiKey','globalUpdatedAt','sales','saleIdSeq','passwords','passwordChangedAt','lastBackupAt']);
+let SESSION = (()=>{ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||'null'); }catch(e){ return null; } })();
+let _srvVersion = 0, _salesVersion = 0, _base = {};
+(()=>{
+  try{
+    const sy = JSON.parse(localStorage.getItem(SYNC_KEY)||'null');
+    if(sy){ _srvVersion = sy.v||0; _salesVersion = sy.sv||0; _base = sy.base||{}; }
+  }catch(e){}
+})();
 
-  // Create snapshot — exclude bulky/sensitive fields
-  const snap = {...S};
-  delete snap.backups;
-  delete snap.aiHistory;
-  delete snap.auditLog;
+function _canon(v){
+  return JSON.stringify(v, function(k, val){
+    if(val && typeof val === 'object' && !Array.isArray(val)){
+      const o = {};
+      Object.keys(val).sort().forEach(key=>{ o[key] = val[key]; });
+      return o;
+    }
+    return val;
+  });
+}
+function _persistSync(){
+  try{ localStorage.setItem(SYNC_KEY, JSON.stringify({v:_srvVersion, sv:_salesVersion, base:_base})); }catch(e){}
+}
+function _saveLocal(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ console.warn('localStorage save failed', e); }
+}
+function _isSessionError(err){
+  const m = String((err && err.message) || '');
+  return m.includes('invalid_session') || (err && err.code === '28000');
+}
+let _sessionEnding = false;
+function _endSession(msg){
+  if(_sessionEnding) return;
+  _sessionEnding = true;
+  SESSION = null;
+  try{
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(SYNC_KEY);
+  }catch(e){}
+  if(msg) toast(msg,'error');
+  setTimeout(()=>location.reload(), msg ? 1800 : 0);
+}
+async function rpc(fn, args){
+  if(!SB) throw new Error('Server not available');
+  const params = SESSION ? {p_token: SESSION.token, ...(args||{})} : {...(args||{})};
+  const { data, error } = await SB.rpc(fn, params);
+  if(error){
+    if(_isSessionError(error)) _endSession('Session expired. Please log in again.');
+    throw new Error(error.message || 'Server error');
+  }
+  return data;
+}
 
-  const snapshot = {
-    ts: Date.now(),
-    label: 'Weekly auto-backup ' + new Date().toLocaleDateString(),
-    data: JSON.stringify(snap)
-  };
-  S.backups.push(snapshot);
-  if(S.backups.length > 4) S.backups = S.backups.slice(-4);
-  S.lastBackupAt = Date.now();
-  console.log('[Auto-backup] Snapshot saved:', snapshot.label);
-  return true;
+function _syncKeys(obj){ return Object.keys(obj||{}).filter(k=>!LOCAL_ONLY_KEYS.has(k)); }
+function _dirtyKeys(){
+  if(!_srvVersion) return [];
+  return _syncKeys(S).filter(k=>_canon(S[k]) !== _base[k]);
+}
+function _applyServerData(data, force){
+  let changed = false;
+  _syncKeys(data).forEach(k=>{
+    const sj = _canon(data[k]);
+    const lj = _canon(S[k]);
+    if(force || lj === _base[k]){
+      if(lj !== sj){ S[k] = data[k]; changed = true; }
+    }
+    _base[k] = sj;
+  });
+  return changed;
+}
+function _normSale(r){
+  return {...r, qty: Number(r.qty)||0, price: Number(r.price)||0, date: Number(r.date)||0};
 }
 
 function saveState(){
-  // Stamp this save with a global timestamp — used to prevent stale pushes
   S.globalUpdatedAt = Date.now();
-  try{localStorage.setItem(KEY, JSON.stringify(S))}catch(e){console.warn('Save failed',e)}
+  _saveLocal();
   _lastLocalSaveAt = Date.now();
-  // Debounced cloud push
   scheduleCloudPush();
 }
 
 let _cloudPushTimer = null;
 function scheduleCloudPush(){
-  if(!S.cloudSync || !S.cloudSync.enabled || !S.cloudSync.binId) return;
-  // Don't push if this device has never made real local changes
-  if(!(S.globalUpdatedAt > 0)) return;
-  // Don't push if local data is not newer than cloud (avoids stale device overwriting fresh cloud)
-  if(S.globalUpdatedAt <= (S.cloudSync.lastSyncAt || 0)) return;
+  if(!SESSION) return;
   if(_cloudPushTimer) clearTimeout(_cloudPushTimer);
-  _cloudPushTimer = setTimeout(()=>{ pushToCloud(true); }, 2000); // 2s debounce
+  _cloudPushTimer = setTimeout(()=>{ _cloudPushTimer = null; pushToCloud(true); }, 1500);
 }
 
+let _pushing = false, _pushAgain = false;
 async function pushToCloud(silent=false){
-  if(!S.cloudSync.enabled) return;
-  if(!SB){
-    if(!silent) toast('Supabase not ready','error');
+  if(!SESSION || !SB || !_srvVersion) return;
+  if(_pushing){ _pushAgain = true; return; }
+  const keys = _dirtyKeys();
+  if(!keys.length){
+    if(!silent) toast('Already synced','success');
     return;
   }
+  const patch = {}, sent = {};
+  keys.forEach(k=>{ patch[k] = S[k]; sent[k] = _canon(S[k]); });
+  _pushing = true;
   try{
-    // Strip fields that should not (or need not) be shared via cloud
-    const toShare = {...S};
-    delete toShare.aiHistory;        // private chat per user
-    delete toShare.currentRole;      // each user has their own role
-    delete toShare.cloudSync;        // hardcoded in APP_CONFIG, not needed in cloud
-    delete toShare.backups;          // LOCAL safety snapshots — don't bloat cloud
-    delete toShare.geminiApiKey;     // hardcoded in APP_CONFIG, not needed in cloud
-
-    // Safety: only push if local data has been changed AFTER the last pull.
-    const localTs = S.globalUpdatedAt || 0;
-    const lastPull = S.cloudSync.lastSyncAt || 0;
-
-    // Never push if this device has never made a real local change
-    if(localTs === 0){
-      console.log('[Cloud push] Skipped — this device has never saved locally (read-only device)');
-      return;
-    }
-
-    if(localTs <= lastPull && lastPull > 0){
-      console.log('[Cloud push] Skipped — no local changes since last pull (localTs=' + new Date(localTs).toLocaleTimeString() + ' <= lastPull=' + new Date(lastPull).toLocaleTimeString() + ')');
-      return;
-    }
-
-    const bodyStr = JSON.stringify(toShare);
-    console.log('[Cloud push] size=' + (bodyStr.length/1024).toFixed(1) + 'KB · tasks=' + S.tasks.length + ' sales=' + S.sales.length + ' products=' + S.products.length);
-
-    // Use upsert so the row is created if missing (first run on a fresh Supabase project)
-    const { error } = await SB
-      .from('app_state')
-      .upsert({
-        id: 'main',
-        data: toShare,
-        global_updated_at: localTs,
-        updated_at: new Date().toISOString()
-      }, { onConflict: 'id' });
-
-    if(error) throw new Error(error.message || 'Supabase error');
-
+    const res = await rpc('ws_save_state', {p_patch: patch, p_base: _srvVersion});
+    keys.forEach(k=>{ _base[k] = sent[k]; });
+    const merged = res && res.data ? _applyServerData(res.data, false) : false;
+    _srvVersion = res.version;
     S.cloudSync.lastPushAt = Date.now();
-    try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){ console.warn('localStorage save failed', e); }
-    console.log('[Cloud push] ✓ Success at', new Date().toLocaleTimeString());
-    if(!silent) toast('Synced to cloud ✓','success');
+    S.cloudSync.lastSyncAt = Date.now();
+    _persistSync();
+    _saveLocal();
+    _broadcastChange();
     updateSyncIndicator();
+    if(merged) _renderAfterSync();
+    if(!silent) toast('Synced to cloud ✓','success');
   }catch(e){
-    console.error('[Cloud push] FAILED:', e.message);
-    if(!silent) toast('Sync failed: '+e.message,'error');
+    console.warn('[Cloud push] failed:', e.message);
     updateSyncIndicator(true);
+    if(!silent) toast('Sync failed: '+e.message,'error');
+  }finally{
+    _pushing = false;
+    if(_pushAgain){ _pushAgain = false; scheduleCloudPush(); }
   }
 }
 
-async function pullFromCloud(silent=false){
-  if(!S.cloudSync.enabled) return;
-  if(!SB){
-    if(!silent) toast('Supabase not ready','error');
+async function loadSales(){
+  const res = await rpc('ws_sales_list');
+  S.sales = Array.isArray(res && res.rows) ? res.rows.map(_normSale) : [];
+  _salesVersion = (res && res.sales_version) || 0;
+}
+
+let _pulling = false;
+async function pullFromCloud(silent=false, opts={}){
+  if(!SESSION || !SB) return false;
+  if(_pulling) return false;
+  _pulling = true;
+  try{
+    const full = !!opts.full || !_srvVersion;
+    const res = await rpc('ws_get_state', {p_known: full ? null : _srvVersion});
+    let changed = false;
+    if(res.data){
+      changed = _applyServerData(res.data, full) || changed;
+      _srvVersion = res.version;
+    }
+    if(res.sales_version !== _salesVersion){
+      await loadSales();
+      changed = true;
+    }
+    S.cloudSync.lastSyncAt = Date.now();
+    _persistSync();
+    _saveLocal();
+    updateSyncIndicator();
+    if(!silent) toast(changed ? 'Pulled latest from cloud ✓' : 'Already up to date','success');
+    if(changed && !opts.noRender) _renderAfterSync();
+    if(_dirtyKeys().length) scheduleCloudPush();
+    return changed;
+  }catch(e){
+    console.warn('Cloud pull failed:', e.message);
+    updateSyncIndicator(true);
+    if(!silent) toast('Pull failed: '+e.message,'error');
+    return false;
+  }finally{
+    _pulling = false;
+  }
+}
+
+async function salesWrite(upserts, deletes, stock){
+  await pushToCloud(true);
+  const prevSV = _salesVersion;
+  const res = await rpc('ws_sales_write', {p_upserts: upserts||[], p_deletes: deletes||[], p_stock: stock||[]});
+  const rows = (res.rows||[]).map(_normSale);
+  const delSet = new Set((deletes||[]).map(Number));
+  S.sales = S.sales.filter(s=>!delSet.has(Number(s.id)));
+  rows.forEach(r=>{
+    const i = S.sales.findIndex(s=>s.id===r.id);
+    if(i>=0) S.sales[i] = r; else S.sales.push(r);
+  });
+  if(res.sales_version === prevSV + 1) _salesVersion = res.sales_version;
+  else await loadSales();
+  if(res.products){
+    S.products = res.products;
+    _base.products = _canon(res.products);
+    if(res.prev_version === _srvVersion) _srvVersion = res.version;
+    else setTimeout(()=>pullFromCloud(true), 50);
+  }
+  _persistSync();
+  _saveLocal();
+  _broadcastChange();
+  return rows;
+}
+
+function _isUserBusy(){
+  const a = document.activeElement;
+  const typing = a && (a.tagName==='INPUT' || a.tagName==='TEXTAREA' || a.tagName==='SELECT' || a.isContentEditable);
+  return !!(typing || document.getElementById('modalBg')?.classList.contains('show') || document.getElementById('aiPanel')?.classList.contains('show'));
+}
+function _renderAfterSync(){
+  if(!S.currentRole || typeof currentPage === 'undefined' || !currentPage) return;
+  if(document.getElementById('app')?.style.display === 'none') return;
+  renderSidebar(); updateNotifBadge(); updateTickerUI();
+  if(_isUserBusy()){
+    if(!window.__pendingRender){
+      window.__pendingRender = setTimeout(function retry(){
+        if(_isUserBusy()){ window.__pendingRender = setTimeout(retry, 15000); return; }
+        window.__pendingRender = null;
+        renderPage({quiet:true});
+      }, 15000);
+    }
     return;
   }
-  try{
-    const { data: row, error } = await SB
-      .from('app_state')
-      .select('data, global_updated_at')
-      .eq('id', 'main')
-      .maybeSingle();
-
-    if(error) throw new Error(error.message || 'Supabase error');
-
-    // Build the record in the shape the rest of the function expects (compatible with old JSONBin payload)
-    let record = null;
-    if(row && row.data){
-      record = row.data;
-      // Make sure globalUpdatedAt is present so downstream logic works
-      if(row.global_updated_at && !record.globalUpdatedAt){
-        record.globalUpdatedAt = Number(row.global_updated_at);
-      }
-    }
-    if(!record || typeof record !== 'object') record = {};
-
-    // If the bin is empty or has no real data (just init placeholder), don't overwrite local
-    const hasRealData = record.tasks || record.products || record.atms || record.passwords;
-    if(!hasRealData){
-      if(!silent) toast('Cloud bin is empty — pushing local data instead','success');
-      await pushToCloud(silent);
-      return;
-    }
-
-    const sameVersion = (record.globalUpdatedAt||0) > 0 && (record.globalUpdatedAt||0) === (S.globalUpdatedAt||0);
-    if(sameVersion){
-      S.cloudSync.lastSyncAt = Date.now();
-      try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){}
-      updateSyncIndicator();
-      if(!silent) toast('Already up to date','success');
-      return;
-    }
-
-    // === Deep-equality check via JSON hash — skip render only if cloud truly identical to local ===
-    // Hash the actual data so any field change (officeSchedule, atms, ideas, etc.) triggers re-render.
-    function quickHash(s){
-      let h = 0;
-      for(let i=0;i<s.length;i++){ h = (h*31 + s.charCodeAt(i)) | 0; }
-      return h;
-    }
-    // Build comparable view of local state (strip per-device fields just like push does)
-    const localCompare = {...S};
-    delete localCompare.aiHistory;
-    delete localCompare.currentRole;
-    delete localCompare.cloudSync;
-    delete localCompare.backups;
-    delete localCompare.geminiApiKey;
-    const localHash = quickHash(JSON.stringify(localCompare));
-    const cloudHash = quickHash(JSON.stringify(record));
-
-    if(localHash === cloudHash){
-      // Truly identical — no re-render needed
-      if(!S.cloudSync) S.cloudSync = {};
-      S.cloudSync.lastSyncAt = Date.now();
-      try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){}
-      updateSyncIndicator();
-      if(!silent) toast('Already up to date','success');
-      return;
-    }
-
-    // === Timestamp check: only apply cloud data if it's NEWER than local ===
-    // This is the key fix for the "phone pushes stale data" bug.
-    // Every real local save stamps S.globalUpdatedAt = Date.now().
-    // Cloud record also has globalUpdatedAt from the device that last pushed.
-    // If local is NEWER → local wins, don't overwrite with cloud.
-    const cloudTs = record.globalUpdatedAt || 0;
-    const localTs2 = S.globalUpdatedAt || 0;
-    if(localTs2 > cloudTs){
-      // Local is newer than cloud — don't overwrite. But push local up to cloud instead.
-      console.log('[Cloud pull] Local is NEWER than cloud (local=' + new Date(localTs2).toLocaleTimeString() + ' cloud=' + new Date(cloudTs).toLocaleTimeString() + ') — pushing local instead');
-      S.cloudSync.lastSyncAt = Date.now();
-      _lastLocalSaveAt = Date.now();
-      try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){}
-      await pushToCloud(true);
-      return;
-    }
-
-    console.log('[Cloud pull] Applying cloud data (cloud=' + new Date(cloudTs).toLocaleTimeString() + ' local=' + new Date(localTs2).toLocaleTimeString() + ')');
-
-    // Preserve LOCAL-ONLY fields that should never come from cloud
-    const localHistory = S.aiHistory;
-    const localCurrentRole = S.currentRole;  // CRITICAL: never let cloud overwrite who is logged in
-    const localBackups = S.backups;          // backups are LOCAL safety snapshots, never overwritten by cloud
-    const prevLastSyncAt = S.cloudSync?.lastSyncAt || 0;
-    const prevLastPushAt = S.cloudSync?.lastPushAt || 0;
-
-    S = {...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...record};
-    S.aiHistory = localHistory;
-    S.currentRole = localCurrentRole;  // restore
-    S.backups = localBackups || [];
-
-    // Re-apply hardcoded cloud + Gemini config (never let cloud-pulled data change these)
-    applyAppConfig(S);
-    S.cloudSync.lastSyncAt = Date.now();
-    S.cloudSync.lastPushAt = prevLastPushAt;
-
-    // Adopt cloud's globalUpdatedAt — this prevents the phone from thinking
-    // its old local data is newer than what we just pulled from cloud.
-    // After this, pushToCloud guard (localTs <= lastPull) will correctly block stale pushes.
-    if(record.globalUpdatedAt){
-      S.globalUpdatedAt = record.globalUpdatedAt;
-    }
-
-    // CRITICAL: update _lastLocalSaveAt after pull so the auto-push interval
-    // doesn't immediately push stale local data back to cloud (overwriting the fresh pull)
-    _lastLocalSaveAt = Date.now();
-
-    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ console.warn('localStorage failed', e); }
-
-    // === Force logout if password was changed remotely after this session started ===
-    if(S.currentRole && S.passwordChangedAt && S.passwordChangedAt[S.currentRole]){
-      const changedAt = S.passwordChangedAt[S.currentRole];
-      if(changedAt > _sessionStartTime){
-        // Manager (or someone) changed our password while we were logged in
-        toast('Your password was changed elsewhere. Please log in again.','error');
-        setTimeout(()=>{
-          S.currentRole = null;
-          S.aiHistory = [];
-          localStorage.setItem(KEY, JSON.stringify(S));
-          location.reload();
-        }, 2000);
-        return;
-      }
-    }
-
-    if(!silent) toast('Pulled latest from cloud ✓','success');
-    updateSyncIndicator();
-
-    // === SKIP RE-RENDER if user is interacting (prevents flicker / losing input) ===
-    // 1. If user is focused on an input/textarea/contenteditable, defer render
-    // 2. If modal is open, defer render (rebuilding page wipes the modal)
-    // 3. If AI panel is open, defer render (rebuilding wipes AI input mid-typing)
-    const activeEl = document.activeElement;
-    const isTyping = activeEl && (
-      activeEl.tagName === 'INPUT' ||
-      activeEl.tagName === 'TEXTAREA' ||
-      activeEl.tagName === 'SELECT' ||
-      activeEl.isContentEditable
-    );
-    const modalOpen = document.getElementById('modalBg')?.classList.contains('show');
-    const aiOpen = document.getElementById('aiPanel')?.classList.contains('show');
-
-    if(isTyping || modalOpen || aiOpen){
-      // Defer: just update sidebar (notif counts), skip full page re-render
-      renderSidebar();
-      console.log('[pull] Re-render deferred — user is interacting');
-      // Schedule a retry in 30s to render after they finish
-      if(!window.__pendingRender){
-        window.__pendingRender = setTimeout(()=>{
-          window.__pendingRender = null;
-          const stillTyping = document.activeElement && (
-            document.activeElement.tagName === 'INPUT' ||
-            document.activeElement.tagName === 'TEXTAREA' ||
-            document.activeElement.tagName === 'SELECT' ||
-            document.activeElement.isContentEditable
-          );
-          const stillModal = document.getElementById('modalBg')?.classList.contains('show');
-          const stillAi = document.getElementById('aiPanel')?.classList.contains('show');
-          if(!stillTyping && !stillModal && !stillAi && currentPage){
-            renderPage({quiet:true});
-          }
-        }, 30000);
-      }
-      return;
-    }
-
-    renderSidebar();
-    if(currentPage) renderPage({quiet:true});
-  }catch(e){
-    console.warn('Cloud pull failed:', e);
-    if(!silent) toast('Pull failed: '+e.message,'error');
-    updateSyncIndicator(true);
-  }
+  renderPage({quiet:true});
 }
 
 function updateSyncIndicator(error=false){
@@ -2722,71 +1259,33 @@ function updateSyncIndicator(error=false){
   if(!S.cloudSync.enabled){ dot.style.display='none'; return; }
   dot.style.display='inline-block';
   dot.style.background = error ? 'var(--red)' : 'var(--green)';
-  dot.title = error ? 'Sync error' : `Last sync: ${new Date(S.cloudSync.lastSyncAt||S.cloudSync.lastPushAt||Date.now()).toLocaleTimeString()}`;
+  dot.title = error ? 'Sync error' : `Last sync: ${fmtT(S.cloudSync.lastSyncAt||S.cloudSync.lastPushAt||Date.now())}`;
 }
 
-// Auto-pull every 30s when cloud sync enabled (fallback in case Realtime drops)
 setInterval(()=>{
-  if(S.cloudSync && S.cloudSync.enabled && SB){
-    // Don't pull if user just made local changes (let push happen first, longer grace)
-    if(Date.now() - _lastLocalSaveAt < 15000) return;
-    // Don't pull if user is typing (prevent flicker / wiping input)
-    const activeEl = document.activeElement;
-    const isTyping = activeEl && (
-      activeEl.tagName === 'INPUT' ||
-      activeEl.tagName === 'TEXTAREA' ||
-      activeEl.tagName === 'SELECT' ||
-      activeEl.isContentEditable
-    );
-    if(isTyping) return;
-    // Don't pull if modal is open
-    if(document.getElementById('modalBg')?.classList.contains('show')) return;
-    // Don't pull if AI panel is open (would wipe input + re-render messages)
-    if(document.getElementById('aiPanel')?.classList.contains('show')) return;
-    // Only pull if last pull > 25s ago
-    if(Date.now() - (S.cloudSync.lastSyncAt||0) > 25000){
-      pullFromCloud(true);
-    }
-  }
+  if(!SESSION || !SB) return;
+  if(_dirtyKeys().length){ pushToCloud(true); return; }
+  if(_isUserBusy()) return;
+  if(Date.now() - (S.cloudSync.lastSyncAt||0) > 25000) pullFromCloud(true);
 }, 30000);
 
-// ===== Supabase Realtime: instant sync when another device pushes =====
-// This makes changes appear in ~1 second instead of waiting up to 30 seconds for the poll.
-// The 30s poll above stays as a safety net in case the Realtime WebSocket drops.
-let _realtimeChannel = null;
+let _syncChannel = null;
 function setupRealtime(){
-  if(!SB || _realtimeChannel) return;
+  if(!SB || _syncChannel || !SESSION) return;
   try{
-    _realtimeChannel = SB
-      .channel('app_state_changes')
-      .on('postgres_changes',
-        { event: '*', schema: 'public', table: 'app_state', filter: 'id=eq.main' },
-        (payload) => {
-          // Skip if we just pushed (likely our own change echoing back)
-          if(Date.now() - (S.cloudSync.lastPushAt||0) < 3000) return;
-          // Skip if user is typing or modals open (same guards as poll)
-          const activeEl = document.activeElement;
-          const isTyping = activeEl && (
-            activeEl.tagName === 'INPUT' ||
-            activeEl.tagName === 'TEXTAREA' ||
-            activeEl.tagName === 'SELECT' ||
-            activeEl.isContentEditable
-          );
-          if(isTyping) return;
-          if(document.getElementById('modalBg')?.classList.contains('show')) return;
-          if(document.getElementById('aiPanel')?.classList.contains('show')) return;
-          console.log('[Realtime] Cloud changed — pulling');
-          pullFromCloud(true);
-        }
-      )
-      .subscribe((status) => {
-        console.log('[Realtime] Subscription status:', status);
-      });
+    _syncChannel = SB.channel('ws-sync', { config: { broadcast: { self: false } } })
+      .on('broadcast', { event: 'changed' }, ()=>{
+        if(!SESSION || _isUserBusy()) return;
+        setTimeout(()=>pullFromCloud(true), 300);
+      })
+      .subscribe();
   }catch(e){
-    console.warn('[Realtime] Setup failed (will fall back to 30s polling):', e);
+    console.warn('[Realtime] Setup failed:', e);
   }
 }
-// Start realtime once everything is loaded
+function _broadcastChange(){
+  try{ if(_syncChannel) _syncChannel.send({ type:'broadcast', event:'changed', payload:{ at: Date.now() } }); }catch(e){}
+}
 setTimeout(setupRealtime, 1500);
 
 // ===== TELEGRAM NOTIFICATIONS =====
@@ -2808,28 +1307,16 @@ function tgEscape(str){
 // Uses Supabase insert with unique constraint; if insert fails with 23505 (duplicate),
 // another device already sent it.
 async function claimTelegramEvent(eventType, eventId){
-  if(!SB) return true; // No Supabase — best-effort, allow send (rare edge case)
-  try {
-    const { error } = await SB
-      .from('telegram_log')
-      .insert({
-        event_key: `${eventType}:${eventId}`,
-        sent_at: new Date().toISOString(),
-        sent_by: S.currentRole || 'unknown'
-      });
-    if(error){
-      // 23505 = unique_violation → another device claimed first
-      if(error.code === '23505' || /duplicate|unique/i.test(error.message||'')){
-        console.log('[Telegram] Skipped — already sent by another device:', eventType, eventId);
-        return false;
-      }
-      // Table doesn't exist yet OR network error → allow send (don't block notifications because of setup gap)
-      console.warn('[Telegram] Claim warning (will send anyway):', error.message);
-      return true;
+  if(!SB || !SESSION) return true;
+  try{
+    const claimed = await rpc('ws_telegram_claim', {p_key: `${eventType}:${eventId}`});
+    if(claimed === false){
+      console.log('[Telegram] Skipped — already sent by another device:', eventType, eventId);
+      return false;
     }
     return true;
-  } catch(e){
-    console.warn('[Telegram] Claim exception (will send anyway):', e.message);
+  }catch(e){
+    console.warn('[Telegram] Claim warning (will send anyway):', e.message);
     return true;
   }
 }
@@ -3063,7 +1550,12 @@ function disconnectTelegram(){
 const $ = sel => document.querySelector(sel);
 const $$ = sel => document.querySelectorAll(sel);
 const fmt = n => Number(n||0).toLocaleString('en-US');
-const fmtTHB = n => '฿'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const fmtTHB = n => '฿'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const _pad2 = n => String(n).padStart(2,'0');
+const fmtD = ts => { if(ts===null || ts===undefined || ts==='') return ''; const d = new Date(ts); if(isNaN(d.getTime())) return ''; return _pad2(d.getDate())+'/'+_pad2(d.getMonth()+1)+'/'+d.getFullYear(); };
+const fmtT = ts => { if(ts===null || ts===undefined || ts==='') return ''; const d = new Date(ts); if(isNaN(d.getTime())) return ''; return _pad2(d.getHours())+':'+_pad2(d.getMinutes()); };
+const fmtDT = ts => { const a = fmtD(ts); return a ? a+' '+fmtT(ts) : ''; };
+const fmtISO = v => { const m = String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3]+'/'+m[2]+'/'+m[1] : String(v||''); };
 const today = () => {
   const d = new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -3097,8 +1589,12 @@ function showRoleSelect(){
   $('#passwordScreen').classList.remove('show');
   renderRoleGrid();
 }
-function renderRoleGrid(){
-  const allRoles = ['Manager', ...S.employees];
+function _staffNamesCached(){
+  try{ const v = JSON.parse(localStorage.getItem(STAFF_NAMES_KEY)||'null'); if(Array.isArray(v) && v.length) return v; }catch(e){}
+  return ['Manager'];
+}
+function renderRoleGrid(names){
+  const allRoles = names || _staffNamesCached();
   const descs = {
     Manager:'Full access',
     Poon:'Admin',
@@ -3116,6 +1612,13 @@ function renderRoleGrid(){
   $$('#roleGrid .role-btn').forEach(b=>{
     b.addEventListener('click', ()=>showPasswordScreen(b.dataset.role));
   });
+  if(!names && SB){
+    SB.rpc('ws_staff_names').then(({data, error})=>{
+      if(error || !Array.isArray(data) || !data.length) return;
+      try{ localStorage.setItem(STAFF_NAMES_KEY, JSON.stringify(data)); }catch(e){}
+      if($('#roleSelectScreen').style.display !== 'none' && JSON.stringify(data) !== JSON.stringify(allRoles)) renderRoleGrid(data);
+    });
+  }
 }
 let pendingRole = null;
 function showPasswordScreen(role){
@@ -3129,50 +1632,56 @@ function showPasswordScreen(role){
 }
 function backToRoleSelect(){ pendingRole = null; showRoleSelect(); }
 
-function submitPassword(){
+let _loginBusy = false;
+function _loginError(msg){
+  $('#pwdError').textContent = msg;
+  $('#pwdInput').classList.add('login-error-shake');
+  setTimeout(()=>$('#pwdInput').classList.remove('login-error-shake'),400);
+}
+async function submitPassword(){
+  if(_loginBusy) return;
   const pwd = $('#pwdInput').value;
-  // Try locally first
-  let correct = S.passwords[pendingRole];
-  if(pwd === correct){
-    login(pendingRole);
-    return;
-  }
-  // If wrong, try pulling fresh passwords from cloud and retry
-  if(S.cloudSync && S.cloudSync.enabled && S.cloudSync.binId){
-    $('#pwdError').textContent = 'Checking...';
-    pullFromCloud(true).then(()=>{
-      correct = S.passwords[pendingRole];
-      if(pwd === correct){
-        login(pendingRole);
-      } else {
-        $('#pwdError').textContent = 'Incorrect password';
-        $('#pwdInput').classList.add('login-error-shake');
-        setTimeout(()=>$('#pwdInput').classList.remove('login-error-shake'),400);
-      }
-    }).catch(()=>{
-      $('#pwdError').textContent = 'Incorrect password';
-      $('#pwdInput').classList.add('login-error-shake');
-      setTimeout(()=>$('#pwdInput').classList.remove('login-error-shake'),400);
-    });
-  } else {
-    $('#pwdError').textContent = 'Incorrect password';
-    $('#pwdInput').classList.add('login-error-shake');
-    setTimeout(()=>$('#pwdInput').classList.remove('login-error-shake'),400);
+  if(!pwd) return _loginError('Enter your password');
+  if(!SB) return _loginError('Cannot reach server. Check your connection.');
+  _loginBusy = true;
+  $('#pwdError').textContent = 'Checking...';
+  try{
+    const { data, error } = await SB.rpc('ws_login', { p_name: pendingRole, p_password: pwd });
+    if(error) throw new Error(error.message);
+    if(!data || !data.ok){
+      _loginError(data && data.error === 'locked' ? 'Too many attempts. Try again in 10 minutes.' : 'Incorrect password');
+      return;
+    }
+    SESSION = { token: data.token, name: data.name };
+    try{ localStorage.setItem(SESSION_KEY, JSON.stringify(SESSION)); }catch(e){}
+    _srvVersion = 0; _salesVersion = 0; _base = {};
+    S = applyAppConfig(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+    S.currentRole = data.name;
+    await pullFromCloud(true, {full:true, noRender:true});
+    if(!_srvVersion){
+      SESSION = null;
+      try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+      _loginError('Could not load data. Try again.');
+      return;
+    }
+    $('#pwdError').textContent = '';
+    login(data.name);
+  }catch(e){
+    _loginError('Cannot reach server. Check your connection.');
+  }finally{
+    _loginBusy = false;
   }
 }
 $('#pwdInput')?.addEventListener('keydown', e=>{ if(e.key==='Enter') submitPassword(); });
 
 function login(role){
   S.currentRole = role;
-  // Save WITHOUT bumping globalUpdatedAt — logging in/out is not a real data change,
-  // and we don't want this device to think it has newer data than cloud.
   try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){}
   $('#loginScreen').style.display='none';
   $('#app').style.display='block';
   $('#currentRole').textContent = role;
   currentPage = 'dashboard';
 
-  // Pull latest from cloud BEFORE rendering, so dashboard shows fresh data
   const continueLogin = () => {
     renderSidebar(); renderPage();
     updateTickerUI(); updateNotifBadge();
@@ -3183,24 +1692,20 @@ function login(role){
     }
   };
 
-  if(S.cloudSync && S.cloudSync.enabled && S.cloudSync.binId){
-    document.getElementById('mainContent')?.classList.add('loading');
-    pullFromCloud(true).then(()=>{
-      continueLogin();
-      document.getElementById('mainContent')?.classList.remove('loading');
-    }).catch(()=>{
-      continueLogin();
-      document.getElementById('mainContent')?.classList.remove('loading');
-    });
-  } else {
-    continueLogin();
-  }
+  continueLogin();
+  setupRealtime();
 }
-function logout(){
-  S.currentRole = null;
-  S.aiHistory = [];
-  // Save WITHOUT bumping globalUpdatedAt
-  try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){}
+async function logout(){
+  if(SESSION){
+    try{ await pushToCloud(true); }catch(e){}
+    try{ await SB.rpc('ws_logout', { p_token: SESSION.token }); }catch(e){}
+  }
+  SESSION = null;
+  try{
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(SYNC_KEY);
+  }catch(e){}
   location.reload();
 }
 $('#logoutBtn').addEventListener('click', logout);
@@ -3792,7 +2297,7 @@ function taskCardHTML(t, viewMode='staff'){
         ${selfTag}
         ${statusBadge}
         <span class="task-assignee">→ ${escapeHtml(taskAssigneesLabel(t))}</span>
-        ${t.due?`<span class="task-due">Due ${t.due}</span>`:''}
+        ${t.due?`<span class="task-due">Due ${escapeHtml(fmtISO(t.due))}</span>`:''}
       </div>
       <div class="flex gap-8" style="flex-wrap:wrap">${actions}</div>
     </div>
@@ -3813,12 +2318,12 @@ function openTaskDetail(id){
     </div>
     <div style="font-size:13px;line-height:1.7;color:var(--text-dim)">
       <div><strong style="color:var(--text)">Assigned to:</strong> ${escapeHtml(taskAssigneesLabel(t))}</div>
-      ${t.due?`<div><strong style="color:var(--text)">Due date:</strong> ${escapeHtml(t.due)}</div>`:''}
-      <div><strong style="color:var(--text)">Created:</strong> ${new Date(t.createdAt).toLocaleString()}</div>
+      ${t.due?`<div><strong style="color:var(--text)">Due date:</strong> ${escapeHtml(fmtISO(t.due))}</div>`:''}
+      <div><strong style="color:var(--text)">Created:</strong> ${fmtDT(t.createdAt)}</div>
       ${t.description?`<div style="margin-top:12px"><strong style="color:var(--text)">Description:</strong><br>${escapeHtml(t.description)}</div>`:''}
-      ${t.lastReminderAt?`<div style="margin-top:8px;color:var(--orange)"><strong>Last reminded:</strong> ${new Date(t.lastReminderAt).toLocaleString()}</div>`:''}
-      ${t.markedDoneAt?`<div style="margin-top:8px"><strong style="color:var(--text)">Marked done by staff at:</strong> ${new Date(t.markedDoneAt).toLocaleString()}</div>`:''}
-      ${t.confirmedAt?`<div><strong style="color:var(--text)">Confirmed by Manager at:</strong> ${new Date(t.confirmedAt).toLocaleString()}</div>`:''}
+      ${t.lastReminderAt?`<div style="margin-top:8px;color:var(--orange)"><strong>Last reminded:</strong> ${fmtDT(t.lastReminderAt)}</div>`:''}
+      ${t.markedDoneAt?`<div style="margin-top:8px"><strong style="color:var(--text)">Marked done by staff at:</strong> ${fmtDT(t.markedDoneAt)}</div>`:''}
+      ${t.confirmedAt?`<div><strong style="color:var(--text)">Confirmed by Manager at:</strong> ${fmtDT(t.confirmedAt)}</div>`:''}
     </div>
     <div class="flex gap-8" style="margin-top:18px">
       ${isManager() && t.awaitingConfirm ? `<button class="btn btn-primary" onclick="managerConfirmTask(${t.id});closeModal()">✓ Confirm completion</button>` : ''}
@@ -3999,7 +2504,7 @@ function saveEditedTask(id){
   // Conflict check
   const snap = window.__editTaskSnapshot;
   if(snap && snap.id === id && (t.updatedAt||0) > (snap.updatedAt||0) + 100){
-    if(!confirm(`⚠ Someone else just changed this task (${escapeHtml(t.updatedBy||'?')} at ${new Date(t.updatedAt).toLocaleTimeString()}).\n\nSave anyway will overwrite their changes.\n\nClick OK to overwrite, or Cancel to close and refresh.`)){
+    if(!confirm(`⚠ Someone else just changed this task (${escapeHtml(t.updatedBy||'?')} at ${fmtT(t.updatedAt)}).\n\nSave anyway will overwrite their changes.\n\nClick OK to overwrite, or Cancel to close and refresh.`)){
       closeModal(); renderPage();
       return;
     }
@@ -4226,7 +2731,7 @@ pageRenderers.sales = (m) => {
             </div>
             <div style="font-size:12px">${escapeHtml(s.warehouse)}</div>
             <div style="font-weight:600">${s.qty} × ${fmtTHB(s.price)}</div>
-            <div class="muted" style="font-size:11px;text-align:right">${new Date(s.date).toLocaleDateString()}</div>
+            <div class="muted" style="font-size:11px;text-align:right">${fmtD(s.date)}</div>
             <div style="text-align:right">
               ${canEditDelete?`
                 <button class="btn btn-ghost btn-sm" style="padding:3px 8px;font-size:11px" onclick="editSale(${s.id})">Edit</button>
@@ -4333,7 +2838,7 @@ function editSale(id){
     </div>
     <div class="input-row">
       <div class="form-row" style="flex:1"><label class="label">Quantity</label><input class="input" id="esQty" type="number" min="1" value="${s.qty}"></div>
-      <div class="form-row" style="flex:1"><label class="label">Price per unit (THB)</label><input class="input" id="esPrice" type="number" min="0" value="${s.price}"></div>
+      <div class="form-row" style="flex:1"><label class="label">Price per unit (THB)</label><input class="input" id="esPrice" type="number" min="0" step="0.01" value="${s.price}"></div>
     </div>
     <div class="form-row"><label class="label">Channel & Warehouse</label>
       <select class="input" id="esWh" onchange="updateEditSalePaymentVisibility()">
@@ -4372,14 +2877,14 @@ function updateEditSalePaymentVisibility(){
   const row = $('#esPaymentRow');
   if(row) row.style.display = isAtm ? 'block' : 'none';
 }
-function saveEditedSale(id){
+async function saveEditedSale(id){
+  if(_saleBusy) return;
   const s = S.sales.find(x=>x.id===id);
   if(!s) return;
   if(!isManager() && s.staff !== S.currentRole) return toast('Cannot edit others\' sales','error');
-  // Conflict check
   const snap = window.__editSaleSnapshot;
   if(snap && snap.id === id && (s.updatedAt||0) > (snap.updatedAt||0) + 100){
-    if(!confirm(`⚠ Someone else just changed this sale (${escapeHtml(s.updatedBy||'?')} at ${new Date(s.updatedAt).toLocaleTimeString()}).\n\nSave anyway will overwrite their changes.\n\nClick OK to overwrite, or Cancel to close and refresh.`)){
+    if(!confirm(`⚠ Someone else just changed this sale (${s.updatedBy||'?'} at ${fmtT(s.updatedAt)}).\n\nSave anyway will overwrite their changes.\n\nClick OK to overwrite, or Cancel to close and refresh.`)){
       closeModal(); renderPage();
       return;
     }
@@ -4388,59 +2893,53 @@ function saveEditedSale(id){
   const prod = S.products.find(p=>p.id===pid);
   if(!prod) return toast('Product not found','error');
   const qty = parseInt($('#esQty').value)||0;
-  const price = parseInt($('#esPrice').value)||0;
+  const price = Math.round((parseFloat($('#esPrice').value)||0)*100)/100;
   const [channel, warehouse] = $('#esWh').value.split('::');
   const payment = (channel==='ATM') ? $('#esPayment').value : '';
   const dateStr = $('#esDate').value;
   const date = dateStr ? new Date(dateStr).getTime() : s.date;
   if(qty<=0 || price<=0) return toast('Invalid quantity or price','error');
 
-  // === Adjust inventory ===
-  // Step 1: refund old sale to original product/warehouse (if still exists)
   const oldProd = S.products.find(p=>p.id===s.productId);
-  if(oldProd && s.warehouse){
-    oldProd.warehouses[s.warehouse] = (oldProd.warehouses[s.warehouse]||0) + s.qty;
-  }
-  // Step 2: deduct new sale from new product/warehouse
-  const available = prod.warehouses[warehouse]||0;
+  const refund = (oldProd && s.warehouse && oldProd.id===pid && s.warehouse===warehouse) ? s.qty : 0;
+  const available = (prod.warehouses[warehouse]||0) + refund;
   if(available < qty){
-    if(!confirm(`Only ${available} in stock at ${warehouse} (after refunding old sale). Save anyway? Stock will go to 0.`)){
-      // Revert step 1 since user cancelled
-      if(oldProd && s.warehouse) oldProd.warehouses[s.warehouse] = (oldProd.warehouses[s.warehouse]||0) - s.qty;
-      return;
-    }
+    if(!confirm(`Only ${available} in stock at ${warehouse} (after refunding old sale). Save anyway? Stock will go to 0.`)) return;
   }
-  prod.warehouses[warehouse] = Math.max(0, available - qty);
+  const stock = [];
+  if(oldProd && s.warehouse) stock.push({productId:s.productId, warehouse:s.warehouse, delta:s.qty});
+  stock.push({productId:pid, warehouse, delta:-qty});
 
-  s.productId = pid;
-  s.productName = prod.name;
-  s.qty = qty;
-  s.price = price;
-  s.channel = channel;
-  s.warehouse = warehouse;
-  s.payment = payment;
-  s.date = date;
-  s.updatedAt = Date.now();
-  s.updatedBy = S.currentRole;
-  pushAuditLog('sale.edit', `Sale #${id}: ${qty}× ${prod.name} @ ${warehouse}`);
-  saveState(); closeModal(); renderPage();
-  toast('Sale updated · stock adjusted','success');
+  _saleBusy = true;
+  try{
+    await salesWrite([{id, productId:pid, productName:prod.name, qty, price, channel, warehouse, payment, date}], [], stock);
+    pushAuditLog('sale.edit', `Sale #${id}: ${qty}× ${prod.name} @ ${warehouse}`);
+    saveState(); closeModal(); renderPage();
+    toast('Sale updated · stock adjusted','success');
+  }catch(e){
+    toast('Could not update sale: '+e.message,'error');
+  }finally{
+    _saleBusy = false;
+  }
 }
-function deleteSale(id){
+async function deleteSale(id){
+  if(_saleBusy) return;
   const s = S.sales.find(x=>x.id===id);
   if(!s) return;
   if(!isManager() && s.staff !== S.currentRole) return toast('Cannot delete others\' sales','error');
   if(!confirm(`Delete this sale of ${s.qty} × ${s.productName}?\n\nStock will be REFUNDED to ${s.warehouse}.`)) return;
-
-  // Refund stock
   const prod = S.products.find(p=>p.id===s.productId);
-  if(prod && s.warehouse){
-    prod.warehouses[s.warehouse] = (prod.warehouses[s.warehouse]||0) + s.qty;
+  _saleBusy = true;
+  try{
+    await salesWrite([], [id], (prod && s.warehouse) ? [{productId:s.productId, warehouse:s.warehouse, delta:s.qty}] : []);
+    pushAuditLog('sale.delete', `Sale #${id}: ${s.qty}× ${s.productName} @ ${s.warehouse} (${fmtTHB(s.qty*s.price)})`);
+    saveState(); renderPage();
+    toast(`Sale deleted · ${prod ? s.qty+' refunded to '+s.warehouse : 'product no longer exists'}`,'success');
+  }catch(e){
+    toast('Could not delete sale: '+e.message,'error');
+  }finally{
+    _saleBusy = false;
   }
-  pushAuditLog('sale.delete', `Sale #${id}: ${s.qty}× ${s.productName} @ ${s.warehouse} (${fmtTHB(s.qty*s.price)})`);
-  S.sales = S.sales.filter(x=>x.id!==id);
-  saveState(); renderPage();
-  toast(`Sale deleted · ${prod ? s.qty+' refunded to '+s.warehouse : 'product no longer exists'}`,'success');
 }
 
 function applySalesRange(){
@@ -4695,7 +3194,6 @@ function _siParseWorkbook(wb){
     let skip = '';
     if(!date) skip = 'No date';
     else if(!(qty>0)) skip = 'No quantity';
-    else if(!(price>0)) skip = 'No price';
     if(!skip && cols.paid!==undefined){
       const pn = _siNorm(g('paid'));
       if(pn && !/^(paid|yes|y|true|1|success|successful)$/.test(pn)) skip = 'Not paid';
@@ -4809,13 +3307,20 @@ function _siCompute(){
       const e = locKeys[lr.key] || (locKeys[lr.key] = {label:lr.label, count:0, value:lr.value||''});
       e.count++;
     }
-    if(pr.pid){ o.pid = pr.pid; o.name = pr.name; }
+    if(pr.pid){
+      o.pid = pr.pid; o.name = pr.name;
+      if(!(o.price>0)){
+        const pp = S.products.find(x=>x.id===pr.pid);
+        if(pp && Number(pp.price)>0) o.price = Number(pp.price);
+      }
+    }
     if(lr.value){
       const [ch, wh] = lr.value.split('::');
       o.channel = ch; o.warehouse = wh;
       o.payment = _siPayment(r.payRaw, ch);
     }
     if(!pr.pid || !lr.value){ o.status = 'map'; o.note = !pr.pid ? 'Choose product' : 'Choose location'; return o; }
+    if(!(o.price>0)){ o.status = 'skip'; o.note = 'No price'; return o; }
     o.importRef = r.orderNo ? r.orderNo+'|'+o.pid : '';
     const k = _siKey(o.date, o.pid, o.name, o.warehouse, o.qty, o.price);
     if(o.importRef && refLeft[o.importRef]>0){ refLeft[o.importRef]--; o.status = 'dup'; o.note = 'Already imported'; }
@@ -4999,37 +3504,45 @@ function _siRender(){
   const nb = $('#modalContent');
   if(nb) nb.scrollTop = sc;
 }
-function salesImportConfirm(){
-  if(!isManager()) return;
+let _siBusy = false;
+async function salesImportConfirm(){
+  if(!isManager() || _siBusy) return;
   const st = window.__si;
   if(!st) return;
   const c = _siCompute();
   const ready = c.rows.filter(r=>r.status==='ok');
   if(!ready.length) return toast('Nothing to import','error');
   const batch = 'IMP-'+Date.now();
-  const now = Date.now();
   let total = 0, minD = Infinity, maxD = 0, stockMoved = 0;
+  const items = [];
   ready.forEach(r=>{
-    const sale = {
-      id: S.saleIdSeq++, productId: r.pid, productName: r.name,
-      qty: r.qty, price: r.price, channel: r.channel, warehouse: r.warehouse, payment: r.payment,
-      staff: r.staff || S.currentRole, date: r.date,
-      updatedAt: now, updatedBy: S.currentRole, importBatch: batch
+    const row = {
+      productId: r.pid, productName: r.name, qty: r.qty, price: r.price,
+      channel: r.channel, warehouse: r.warehouse, payment: r.payment,
+      staff: r.staff || S.currentRole, date: r.date, importBatch: batch
     };
-    if(r.importRef) sale.importRef = r.importRef;
-    S.sales.push(sale);
-    if(st.deduct){
-      const p = S.products.find(x=>x.id===r.pid);
-      if(p){
-        if(!p.warehouses) p.warehouses = {};
-        p.warehouses[r.warehouse] = Math.max(0, (p.warehouses[r.warehouse]||0) - r.qty);
-        stockMoved += r.qty;
-      }
+    if(r.importRef) row.importRef = r.importRef;
+    let stockItem = null;
+    if(st.deduct && S.products.some(x=>x.id===r.pid)){
+      stockItem = {productId: r.pid, warehouse: r.warehouse, delta: -r.qty};
+      stockMoved += r.qty;
     }
+    items.push({row, stockItem});
     total += r.qty*r.price;
     minD = Math.min(minD, r.date);
     maxD = Math.max(maxD, r.date);
   });
+  _siBusy = true;
+  try{
+    for(let i=0;i<items.length;i+=500){
+      const chunk = items.slice(i,i+500);
+      await salesWrite(chunk.map(x=>x.row), [], chunk.filter(x=>x.stockItem).map(x=>x.stockItem));
+    }
+  }catch(e){
+    _siBusy = false;
+    return toast('Import failed: '+e.message,'error');
+  }
+  _siBusy = false;
   if(!S.salesImportMap) S.salesImportMap = {products:{}, locations:{}};
   if(!S.salesImportMap.products) S.salesImportMap.products = {};
   if(!S.salesImportMap.locations) S.salesImportMap.locations = {};
@@ -5367,9 +3880,9 @@ function renderShipment(sh){
             ${sh.handlers && sh.handlers.length ? `Handlers: <strong style="color:var(--gold-dark)">${sh.handlers.map(escapeHtml).join(', ')}</strong>` : '<span style="color:var(--orange)">No handlers assigned</span>'}
           </div>
           <div class="muted" style="font-size:12px;margin-top:2px">
-            ${sh.shipOutDate?`📤 Ship out: <strong>${sh.shipOutDate}</strong>${todayShipout?' <span style="color:var(--red)">· TODAY</span>':''}`:''}
+            ${sh.shipOutDate?`📤 Ship out: <strong>${escapeHtml(fmtISO(sh.shipOutDate))}</strong>${todayShipout?' <span style="color:var(--red)">· TODAY</span>':''}`:''}
             ${sh.shipOutDate && sh.deliveryDate?' · ':''}
-            ${sh.deliveryDate?`📥 Delivery: <strong>${sh.deliveryDate}</strong>${sevenDaysOut?' <span style="color:var(--orange)">· within 7 days</span>':''}`:''}
+            ${sh.deliveryDate?`📥 Delivery: <strong>${escapeHtml(fmtISO(sh.deliveryDate))}</strong>${sevenDaysOut?' <span style="color:var(--orange)">· within 7 days</span>':''}`:''}
           </div>
         </div>
         <div class="flex gap-8 flex-wrap">
@@ -5777,7 +4290,7 @@ pageRenderers.inventory = (m) => {
     </div>
 
     <div class="muted" style="margin-top:14px;font-size:12px">
-      Excel format: <strong>Product ID</strong> · <strong>Product Name</strong> · <strong>Product Type</strong> (Gold/Silver/Keychain) · <strong>Quantity</strong> · <strong>Warehouse</strong>. Upload <em>adds new quantities to existing stock</em>.
+      Excel format: <strong>Product ID</strong> · <strong>Product Name</strong> · <strong>Product Type</strong> (Gold/Silver/Keychain) · <strong>Quantity</strong> · <strong>Warehouse</strong> · <strong>Price (THB)</strong> (optional). Upload <em>adds new quantities to existing stock</em>.
     </div>
 
     <div class="section" style="margin-top:36px">
@@ -5825,7 +4338,7 @@ pageRenderers.inventory = (m) => {
                   }).join('');
                   return `
                     <tr>
-                      <td style="white-space:nowrap;vertical-align:top">${escapeHtml(t.date||'')}</td>
+                      <td style="white-space:nowrap;vertical-align:top">${escapeHtml(fmtISO(t.date||''))}</td>
                       <td style="vertical-align:top">${prodHtml}${items.length>1?`<div class="muted" style="font-size:11px;margin-top:2px">${items.length} products</div>`:''}</td>
                       <td style="white-space:nowrap;vertical-align:top">${escapeHtml(t.from)}</td>
                       <td style="white-space:nowrap;vertical-align:top"><span class="gold">${escapeHtml(t.to)}</span></td>
@@ -5854,12 +4367,12 @@ pageRenderers.inventory = (m) => {
 
 function downloadInvTemplate(){
   const data = [
-    ['Product ID','Product Name','Product Type','Quantity','Warehouse'],
-    ['G-001','Gold Bar 1g','Gold',80,'Online Warehouse'],
-    ['G-001','Gold Bar 1g','Gold',25,'MBK Center'],
-    ['G-001','Gold Bar 1g','Gold',18,'Central Pattaya'],
-    ['G-002','Gold Bar 5g','Gold',40,'Online Warehouse'],
-    ['S-001','Silver Bar 5g','Silver',50,'Online Warehouse'],
+    ['Product ID','Product Name','Product Type','Quantity','Warehouse','Price (THB)'],
+    ['G-001','Gold Bar 1g','Gold',80,'Online Warehouse',3290],
+    ['G-001','Gold Bar 1g','Gold',25,'MBK Center',3290],
+    ['G-001','Gold Bar 1g','Gold',18,'Central Pattaya',3290],
+    ['G-002','Gold Bar 5g','Gold',40,'Online Warehouse',15900],
+    ['S-001','Silver Bar 5g','Silver',50,'Online Warehouse',''],
   ];
   const ws = XLSX.utils.aoa_to_sheet(data);
   const wb = XLSX.utils.book_new();
@@ -5887,8 +4400,11 @@ function importInventory(ev){
         const type = String(r['Product Type']||r['Type']||'').trim();
         const qty = parseInt(r['Quantity']||r['Qty']||0)||0;
         const wh = String(r['Warehouse']||'').trim();
+        const priceRaw = r['Price (THB)'] ?? r['Price'] ?? r['Selling Price'] ?? r['Selling price (THB)'] ?? '';
+        const price = parseFloat(String(priceRaw).replace(/[^0-9.\-]/g,''))||0;
         if(!id || !wh) continue;
         if(!incoming[id]) incoming[id] = {id, name:name||id, type:type||'Gold', warehouses:{}};
+        if(price>0) incoming[id].price = Math.round(price*100)/100;
         incoming[id].warehouses[wh] = (incoming[id].warehouses[wh]||0) + qty;
       }
       const incomingIds = Object.keys(incoming);
@@ -5909,11 +4425,13 @@ function importInventory(ev){
         let prod = S.products.find(p=>p.id===id);
         if(!prod){
           prod = {id, name: inc.name, type: inc.type, warehouses:{}};
+          if(inc.price) prod.price = inc.price;
           S.products.push(prod);
         }else{
           // Optionally update name/type if present in import
           if(inc.name && inc.name !== id) prod.name = inc.name;
           if(inc.type) prod.type = inc.type;
+          if(inc.price) prod.price = inc.price;
         }
         for(const wh in inc.warehouses){
           prod.warehouses[wh] = (prod.warehouses[wh]||0) + inc.warehouses[wh];
@@ -5962,9 +4480,15 @@ function openProductModal(idx){
         </select>
       </div>
     </div>
-    <div class="form-row">
-      <label class="label">Product Name</label>
-      <input class="input" id="pName" value="${escapeHtml(p.name)}" placeholder="e.g., Gold Bar 5g">
+    <div class="input-row">
+      <div class="form-row" style="flex:2">
+        <label class="label">Product Name</label>
+        <input class="input" id="pName" value="${escapeHtml(p.name)}" placeholder="e.g., Gold Bar 5g">
+      </div>
+      <div class="form-row" style="flex:1">
+        <label class="label">Selling price (THB)</label>
+        <input class="input" id="pPrice" type="number" min="0" step="0.01" value="${Number(p.price)>0?Number(p.price):''}">
+      </div>
     </div>
     <div class="form-row" style="border-top:1px solid var(--line);padding-top:14px">
       <label class="label">Stock per warehouse</label>
@@ -6018,6 +4542,7 @@ function saveProduct(idx){
   const id = $('#pId').value.trim();
   const name = $('#pName').value.trim();
   const type = $('#pType').value;
+  const price = Math.round((parseFloat($('#pPrice').value)||0)*100)/100;
   if(!id) return toast('Product ID required','error');
   if(!name) return toast('Product name required','error');
 
@@ -6035,7 +4560,9 @@ function saveProduct(idx){
   });
 
   if(isNew){
-    S.products.push({id, name, type, warehouses});
+    const np = {id, name, type, warehouses};
+    if(price>0) np.price = price;
+    S.products.push(np);
     saveState(); closeModal(); renderPage();
     toast(`Product "${name}" created`,'success');
   } else {
@@ -6043,6 +4570,7 @@ function saveProduct(idx){
     if(!p) return;
     p.name = name;
     p.type = type;
+    if(price>0) p.price = price; else delete p.price;
     p.warehouses = warehouses;
     saveState(); closeModal(); renderPage();
     toast(`Product "${name}" updated`,'success');
@@ -6622,7 +5150,7 @@ pageRenderers.better = (m) => {
             <div class="idea-header">
               <div>
                 <div class="idea-title">${escapeHtml(i.title)}</div>
-                <div class="idea-meta">by ${escapeHtml(i.author)} · ${new Date(i.date).toLocaleDateString()}</div>
+                <div class="idea-meta">by ${escapeHtml(i.author)} · ${fmtD(i.date)}</div>
               </div>
               <button class="idea-vote ${voted?'voted':''}" onclick="toggleVote(${i.id})">
                 ▲ ${i.votes.length}
@@ -7001,7 +5529,7 @@ pageRenderers.cases = (m) => {
                 <div style="font-size:18px;font-weight:600;margin-bottom:4px">${escapeHtml(c.title)}</div>
                 <div class="flex gap-8 items-center flex-wrap">
                   <span class="task-tag" style="background:${sevBg};color:${sevColor}">${escapeHtml(c.severity||'medium')} severity</span>
-                  <span class="muted" style="font-size:11px">by ${escapeHtml(c.author)} · ${new Date(c.date).toLocaleDateString()}</span>
+                  <span class="muted" style="font-size:11px">by ${escapeHtml(c.author)} · ${fmtD(c.date)}</span>
                 </div>
               </div>
               ${isManager()?`<div class="flex gap-8" onclick="event.stopPropagation()"><button class="btn btn-ghost btn-sm" onclick="openCaseModal(${c.id})">Edit</button><button class="btn btn-ghost btn-sm" onclick="deleteCase(${c.id})">Delete</button></div>`:''}
@@ -7118,15 +5646,12 @@ pageRenderers.settings = (m) => {
 
     <div class="section">
       <div class="section-title">Passwords</div>
-      <div class="muted mb-16" style="font-size:12px">As Manager, you control all passwords. Click "Edit" to change.</div>
+      <div class="muted mb-16" style="font-size:12px">As Manager, you control all passwords. Click "Change" to set a new one.</div>
       <div class="card" style="padding:0">
         ${['Manager', ...S.employees].map(role=>`
           <div class="flex between items-center" style="padding:14px 18px;border-bottom:1px solid var(--line)">
-            <div>
-              <div style="font-weight:600">${escapeHtml(role)}</div>
-              <div class="muted" style="font-size:12px;font-family:monospace">${'•'.repeat((S.passwords[role]||'').length)}</div>
-            </div>
-            <button class="btn btn-ghost btn-sm" onclick="editPassword('${escapeHtml(role)}')">Edit</button>
+            <div style="font-weight:600">${escapeHtml(role)}</div>
+            <button class="btn btn-ghost btn-sm" onclick="editPassword('${escapeHtml(role)}')">Change</button>
           </div>
         `).join('')}
       </div>
@@ -7220,7 +5745,7 @@ pageRenderers.settings = (m) => {
 
     <div class="section">
       <div class="section-title">Employees</div>
-      <div class="muted mb-16" style="font-size:12px">Add or remove employees. Removing also clears their password.</div>
+      <div class="muted mb-16" style="font-size:12px">Add or remove employees. Removing also deletes their login.</div>
       <div class="card" style="padding:14px 18px">
         ${S.employees.map((e,i)=>`
           <div class="flex between items-center" style="padding:8px 0;${i<S.employees.length-1?'border-bottom:1px solid var(--line)':''}">
@@ -7249,7 +5774,7 @@ pageRenderers.settings = (m) => {
             ? `<div style="background:var(--green);color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:0.5px">● CONNECTED</div>`
             : `<div style="background:var(--text-muted);color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:0.5px">○ NOT CONNECTED</div>`;
           const lastSent = tg.lastSentAt
-            ? `Last sent: <strong>${new Date(tg.lastSentAt).toLocaleString()}</strong>`
+            ? `Last sent: <strong>${fmtDT(tg.lastSentAt)}</strong>`
             : 'No messages sent yet';
           return `
             <div class="flex gap-8 items-center mb-16" style="flex-wrap:wrap">
@@ -7334,7 +5859,7 @@ pageRenderers.settings = (m) => {
           <button class="btn btn-ghost" onclick="manualPull()">↓ Pull now</button>
         </div>
         <div class="muted mt-16" style="font-size:11px">
-          Last sync: <strong>${S.cloudSync.lastSyncAt?new Date(S.cloudSync.lastSyncAt).toLocaleString():'just now'}</strong> · Last push: <strong>${S.cloudSync.lastPushAt?new Date(S.cloudSync.lastPushAt).toLocaleString():'just now'}</strong>
+          Last sync: <strong>${S.cloudSync.lastSyncAt?fmtDT(S.cloudSync.lastSyncAt):'just now'}</strong> · Last push: <strong>${S.cloudSync.lastPushAt?fmtDT(S.cloudSync.lastPushAt):'just now'}</strong>
         </div>
         <div class="muted mt-8" style="font-size:11px;color:var(--text-dim)">
           Configured by administrator. To change credentials or rotate the access key, contact your developer to update and redeploy the app.
@@ -7344,21 +5869,13 @@ pageRenderers.settings = (m) => {
 
     <div class="section">
       <div class="section-title">AI Helper · Gemini API</div>
-      <div class="muted mb-16" style="font-size:12px">AI Helper is pre-configured with a Gemini API key for the whole team. All employees can use AI Helper immediately.</div>
       <div class="card" style="padding:18px">
         <div class="flex gap-8 items-center mb-16" style="flex-wrap:wrap">
-          <div style="background:var(--green);color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:0.5px">● CONFIGURED</div>
-          <div class="muted" style="font-size:12px">AI Helper ready · uses Gemini 2.5 Flash</div>
-        </div>
-        <div class="form-row">
-          <label class="label">Gemini API Key</label>
-          <input class="input" type="password" value="${escapeHtml(S.geminiApiKey||'')}" readonly style="background:var(--soft);cursor:not-allowed">
+          <div style="background:var(--green);color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:0.5px">● SERVER</div>
+          <div class="muted" style="font-size:12px">The Gemini key is kept on the server (Supabase Edge Function "ai-chat"), not in this page.</div>
         </div>
         <div class="flex gap-8">
           <button class="btn btn-ghost" onclick="testGeminiKey()">Test connection</button>
-        </div>
-        <div class="muted mt-16" style="font-size:11px;color:var(--text-dim)">
-          Configured by administrator. To rotate the API key, contact your developer to update and redeploy the app.
         </div>
       </div>
     </div>
@@ -7372,14 +5889,11 @@ pageRenderers.settings = (m) => {
     </div>
 
     <div class="section">
-      <div class="section-title">Auto Backups</div>
+      <div class="section-title">Cloud Backups</div>
       <div class="card" style="padding:18px">
-        <div class="muted mb-16" style="font-size:12px">
-          Weekly auto-backup creates a snapshot every 7 days (last 4 kept). You can also create a manual backup before risky changes.<br>
-          Last auto-backup: <strong>${S.lastBackupAt?new Date(S.lastBackupAt).toLocaleString():'never'}</strong>
-        </div>
+        <div class="muted mb-16" style="font-size:12px">The server saves a backup automatically once a day (last 60 kept). You can also create one before risky changes.</div>
         <div class="flex gap-8 flex-wrap">
-          <button class="btn btn-ghost" onclick="openBackups()">View backups (${(S.backups||[]).length})</button>
+          <button class="btn btn-ghost" onclick="openBackups()">View backups</button>
           <button class="btn btn-ghost" onclick="createManualBackup()">Create backup now</button>
         </div>
       </div>
@@ -7392,31 +5906,36 @@ pageRenderers.settings = (m) => {
           <button class="btn btn-ghost" onclick="exportData()">Export all data (JSON)</button>
           <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">Import data</button>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
-          <button class="btn btn-danger" onclick="resetAll()">Reset to defaults</button>
+          <button class="btn btn-danger" onclick="resetAll()">Clear local cache</button>
         </div>
-        <div class="muted mt-16" style="font-size:12px">Last gold price update: ${S.lastPriceUpdate?new Date(S.lastPriceUpdate).toLocaleString():'never'}</div>
+        <div class="muted mt-16" style="font-size:12px">Last gold price update: ${S.lastPriceUpdate?fmtDT(S.lastPriceUpdate):'never'}</div>
       </div>
     </div>
   `;
 };
 
 function editPassword(role){
+  if(!isManager()) return;
   modal(`
     <h3>Change password — ${escapeHtml(role)}</h3>
-    <div class="form-row"><label class="label">New password</label><input class="input" id="newPwd" type="text" value="${escapeHtml(S.passwords[role]||'')}"></div>
-    <div class="muted" style="font-size:12px">Tip: Use something memorable but not obvious. Manager password should be strong.</div>
+    <div class="form-row"><label class="label">New password (at least 6 characters)</label><input class="input" id="newPwd" type="password" autocomplete="new-password"></div>
+    <div class="form-row"><label class="label">Repeat new password</label><input class="input" id="newPwd2" type="password" autocomplete="new-password"></div>
     <div class="flex gap-8" style="margin-top:18px">
       <button class="btn btn-primary" onclick="savePassword('${escapeHtml(role)}')">Save</button>
       <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
     </div>
   `);
+  setTimeout(()=>$('#newPwd')?.focus(), 50);
 }
-function savePassword(role){
+async function savePassword(role){
   const v = $('#newPwd').value;
-  if(!v) return toast('Password cannot be empty','error');
-  S.passwords[role] = v;
-  if(!S.passwordChangedAt) S.passwordChangedAt = {};
-  S.passwordChangedAt[role] = Date.now();
+  if(v.length < 6) return toast('Password must be at least 6 characters','error');
+  if(v !== $('#newPwd2').value) return toast('Passwords do not match','error');
+  try{
+    await rpc('ws_change_password', {p_name: role, p_new: v});
+  }catch(e){
+    return toast('Could not change password: '+e.message,'error');
+  }
   pushAuditLog('password.change', `Password changed for ${role}`);
   saveState(); closeModal(); renderPage();
   toast(`Password updated for ${role}`,'success');
@@ -7425,14 +5944,34 @@ function savePassword(role){
 function addEmployee(){
   const name = $('#newEmpName').value.trim();
   if(!name) return toast('Name required','error');
-  if(S.employees.includes(name) || name==='Manager') return toast('Already exists','error');
-  S.employees.push(name);
-  S.passwords[name] = name.toLowerCase()+'123';
-  saveState(); renderPage();
-  toast(`Added ${name} (default password: ${name.toLowerCase()}123)`,'success');
+  if(S.employees.some(e=>e.toLowerCase()===name.toLowerCase()) || name.toLowerCase()==='manager') return toast('Already exists','error');
+  modal(`
+    <h3>Add employee — ${escapeHtml(name)}</h3>
+    <div class="form-row"><label class="label">Password (at least 6 characters)</label><input class="input" id="newEmpPwd" type="password" autocomplete="new-password"></div>
+    <div class="form-row"><label class="label">Repeat password</label><input class="input" id="newEmpPwd2" type="password" autocomplete="new-password"></div>
+    <div class="flex gap-8" style="margin-top:18px">
+      <button class="btn btn-primary" id="newEmpSave">Add</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+  $('#newEmpSave').onclick = ()=>confirmAddEmployee(name);
+  setTimeout(()=>$('#newEmpPwd')?.focus(), 50);
 }
-function removeEmployee(name){
-  // Check for orphan references
+async function confirmAddEmployee(name){
+  const v = $('#newEmpPwd').value;
+  if(v.length < 6) return toast('Password must be at least 6 characters','error');
+  if(v !== $('#newEmpPwd2').value) return toast('Passwords do not match','error');
+  try{
+    await rpc('ws_add_staff', {p_name: name, p_password: v});
+  }catch(e){
+    return toast('Could not add employee: '+e.message,'error');
+  }
+  S.employees.push(name);
+  pushAuditLog('staff.add', `Added ${name}`);
+  saveState(); closeModal(); renderPage();
+  toast(`Added ${name}`,'success');
+}
+async function removeEmployee(name){
   const taskCount = S.tasks.filter(t=>taskAssignees(t).includes(name)).length;
   const shipCount = S.shipments.filter(s => (s.handlers||[]).includes(name)).length;
   const stepStaffCount = S.shipments.reduce((acc, sh) => {
@@ -7448,14 +5987,18 @@ function removeEmployee(name){
   let outCount = 0;
   if(S.officeOutDays) for(const dk in S.officeOutDays) outCount += S.officeOutDays[dk].filter(o=>o.employee===name).length;
 
-  let msg = `Remove ${name}? This will also delete their password.`;
+  let msg = `Remove ${name}? This will also delete their login.`;
   if(taskCount || shipCount || stepStaffCount || officeCount || outCount){
     msg += `\n\nAlso affects: ${taskCount} task(s), ${shipCount} shipment(s) as handler, ${stepStaffCount} shipment step(s), ${officeCount} office day(s), ${outCount} out-of-office record(s).`;
     msg += `\n\nThese will be reassigned or cleared.`;
   }
   if(!confirm(msg)) return;
+  try{
+    await rpc('ws_remove_staff', {p_name: name});
+  }catch(e){
+    return toast('Could not remove employee: '+e.message,'error');
+  }
 
-  // Cleanup orphan references
   const fallback = S.employees.find(e=>e!==name) || 'Manager';
   S.tasks.forEach(t=>{
     // Remove from assignees array; if empty, assign to fallback
@@ -7496,23 +6039,22 @@ function removeEmployee(name){
   S.sales.forEach(s=>{ if(s.staff===name) s.staff = '(removed)'; });
 
   S.employees = S.employees.filter(e=>e!==name);
-  delete S.passwords[name];
   saveState(); renderPage();
   toast(`Removed ${name} (cleaned ${taskCount+shipCount+stepStaffCount+officeCount+outCount} references)`,'success');
 }
-function renameEmployee(oldName){
+async function renameEmployee(oldName){
   const newName = prompt(`Rename "${oldName}" to:`, oldName);
   if(!newName) return;
   const trimmed = newName.trim();
   if(!trimmed || trimmed===oldName) return;
-  if(trimmed==='Manager' || S.employees.includes(trimmed)) return toast('Name already exists','error');
-
-  // Update everywhere
-  S.employees = S.employees.map(e=>e===oldName?trimmed:e);
-  if(S.passwords[oldName]){
-    S.passwords[trimmed] = S.passwords[oldName];
-    delete S.passwords[oldName];
+  if(trimmed.toLowerCase()==='manager' || S.employees.some(e=>e!==oldName && e.toLowerCase()===trimmed.toLowerCase())) return toast('Name already exists','error');
+  try{
+    await rpc('ws_rename_staff', {p_old: oldName, p_new: trimmed});
+  }catch(e){
+    return toast('Could not rename: '+e.message,'error');
   }
+
+  S.employees = S.employees.map(e=>e===oldName?trimmed:e);
   S.tasks.forEach(t=>{
     if(Array.isArray(t.assignees)){
       t.assignees = t.assignees.map(a=>a===oldName?trimmed:a);
@@ -7551,12 +6093,6 @@ function renameEmployee(oldName){
   toast(`Renamed ${oldName} → ${trimmed}`,'success');
 }
 
-function saveGeminiKey(){
-  const v = $('#geminiKey').value.trim();
-  S.geminiApiKey = v;
-  saveState(); renderPage();
-  toast(v?'Gemini API key saved':'Key cleared','success');
-}
 function saveMenuNames(){
   const keys = ['dashboard','tasks','mytasks','sales','calendar','shipment','inventory','library','cases','media','atm','better'];
   for(const k of keys){
@@ -7693,26 +6229,13 @@ async function manualPull(){
   if(!S.cloudSync.binId) return toast('Set Bin ID first','error');
   await pullFromCloud(false);
 }
-function clearGeminiKey(){
-  if(!confirm('Remove Gemini API key? AI Helper will fall back to basic local mode.')) return;
-  S.geminiApiKey = '';
-  saveState(); renderPage();
-  toast('Gemini key removed');
-}
 async function testGeminiKey(){
-  const v = $('#geminiKey').value.trim();
-  if(!v) return toast('Enter a key first','error');
-  // Save first so callGemini uses it
-  const prevKey = S.geminiApiKey;
-  S.geminiApiKey = v;
   toast('Testing connection...');
   try{
     const reply = await callGemini('Reply with just the word "OK" to confirm connection.');
-    toast('✓ Gemini connected: '+reply.slice(0,40),'success');
-    saveState(); renderPage();
+    toast('✓ Gemini connected: '+String(reply.text||'').slice(0,40),'success');
   }catch(e){
-    S.geminiApiKey = prevKey;
-    toast('Test failed: '+e.message.slice(0,80),'error');
+    toast('Test failed: '+String(e.message).slice(0,80),'error');
   }
 }
 
@@ -7748,7 +6271,7 @@ function openAuditLog(){
           <div style="padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px">
             <div class="flex between items-center" style="gap:8px;flex-wrap:wrap">
               <span style="font-weight:600;color:${actionColors[e.action]||'var(--text)'}">${escapeHtml(actionLabels[e.action]||e.action)}</span>
-              <span class="muted" style="font-size:11px">${escapeHtml(e.user)} · ${new Date(e.ts).toLocaleString()}</span>
+              <span class="muted" style="font-size:11px">${escapeHtml(e.user)} · ${fmtDT(e.ts)}</span>
             </div>
             <div style="color:var(--text-dim);margin-top:4px;font-size:12px">${escapeHtml(e.detail||'')}</div>
           </div>
@@ -7762,37 +6285,36 @@ function openAuditLog(){
   `);
 }
 
-function openBackups(){
+async function openBackups(){
   if(!isManager()) return;
-  const backups = [...(S.backups||[])].reverse(); // newest first
+  let list;
+  try{
+    list = await rpc('ws_backups_list');
+  }catch(e){
+    return toast('Could not load backups: '+e.message,'error');
+  }
+  const kindLabel = {auto:'Auto', manual:'Manual', 'pre-restore':'Safety', 'pre-migration':'Original'};
   modal(`
-    <h3>Backups</h3>
-    <div class="muted mb-16" style="font-size:12px">
-      Snapshots of your data taken before risky changes or weekly. Restoring a backup will REPLACE all current data with the snapshot.<br>
-      <strong>Tip:</strong> Create a fresh backup before restoring, just in case.
-    </div>
-    ${backups.length===0 ? `<div class="empty"><div class="empty-title">No backups yet</div><div>Click "Create backup now" in Settings to start.</div></div>` : `
+    <h3>Cloud Backups</h3>
+    <div class="muted mb-16" style="font-size:12px">Restoring a backup replaces all current data, including sales. A safety backup of the current data is made first.</div>
+    ${(!list || list.length===0) ? `<div class="empty"><div class="empty-title">No backups yet</div></div>` : `
       <div style="max-height:55vh;overflow-y:auto">
-        ${backups.map((b,revIdx)=>{
-          const realIdx = S.backups.length - 1 - revIdx; // actual array index
-          const sizeKB = Math.round((b.data?.length||0)/1024);
-          return `
-            <div class="card mb-8" style="padding:14px">
-              <div class="flex between items-start flex-wrap gap-8">
-                <div>
-                  <div style="font-weight:600">${escapeHtml(b.label||'Backup')}</div>
-                  <div class="muted" style="font-size:11px;margin-top:4px">
-                    ${new Date(b.ts).toLocaleString()} · ${sizeKB} KB
-                  </div>
-                </div>
-                <div class="flex gap-8">
-                  <button class="btn btn-ghost btn-sm" onclick="restoreBackup(${realIdx})">Restore</button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="deleteBackup(${realIdx})">×</button>
+        ${list.map(b=>`
+          <div class="card mb-8" style="padding:14px">
+            <div class="flex between items-start flex-wrap gap-8">
+              <div>
+                <div style="font-weight:600">${escapeHtml(b.label||'Backup')}</div>
+                <div class="muted" style="font-size:11px;margin-top:4px">
+                  ${escapeHtml(kindLabel[b.kind]||b.kind)} · ${fmtDT(b.ts)} · ${b.sales_count} sales · ${b.size_kb} KB${b.by?' · '+escapeHtml(b.by):''}
                 </div>
               </div>
+              <div class="flex gap-8">
+                <button class="btn btn-ghost btn-sm" onclick="restoreBackup(${Number(b.id)})">Restore</button>
+                ${b.kind!=='pre-migration'?`<button class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="deleteBackup(${Number(b.id)})">×</button>`:''}
+              </div>
             </div>
-          `;
-        }).join('')}
+          </div>
+        `).join('')}
       </div>
     `}
     <div class="flex gap-8" style="margin-top:18px">
@@ -7800,93 +6322,71 @@ function openBackups(){
       <button class="btn btn-ghost" onclick="closeModal()">Close</button>
     </div>
   `);
+  window.__backupsList = list || [];
 }
 
-function createManualBackup(){
+async function createManualBackup(){
   if(!isManager()) return;
-  if(!S.backups) S.backups = [];
-  const snap = {...S};
-  delete snap.backups;
-  delete snap.aiHistory;
-  delete snap.auditLog;
-
-  const label = prompt('Backup label (optional):', `Manual backup ${new Date().toLocaleDateString()}`);
-  if(label === null) return; // cancelled
-
-  const snapshot = {
-    ts: Date.now(),
-    label: label.trim() || `Manual backup ${new Date().toLocaleDateString()}`,
-    data: JSON.stringify(snap)
-  };
-  S.backups.push(snapshot);
-  if(S.backups.length > 8) S.backups = S.backups.slice(-8); // keep last 8 (4 auto + 4 manual)
-  pushAuditLog('backup.manual', snapshot.label);
+  const label = prompt('Backup label (optional):', `Manual backup ${fmtD(Date.now())}`);
+  if(label === null) return;
+  try{
+    await pushToCloud(true);
+    await rpc('ws_backup_create', {p_label: label.trim() || `Manual backup ${fmtD(Date.now())}`});
+  }catch(e){
+    return toast('Backup failed: '+e.message,'error');
+  }
+  pushAuditLog('backup.manual', label.trim() || 'Manual backup');
   saveState();
   toast('Backup created ✓','success');
-  // Refresh settings if currently viewing
-  if(currentPage === 'settings') renderPage();
 }
 
-function restoreBackup(idx){
+async function _reloadAllFromServer(){
+  _srvVersion = 0; _salesVersion = 0; _base = {};
+  const role = S.currentRole;
+  S = applyAppConfig(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+  S.currentRole = role;
+  await pullFromCloud(true, {full:true, noRender:true});
+  renderSidebar(); renderPage(); updateNotifBadge(); updateTickerUI();
+  _broadcastChange();
+}
+
+async function restoreBackup(id){
   if(!isManager()) return;
-  const b = S.backups?.[idx];
+  const b = (window.__backupsList||[]).find(x=>Number(x.id)===Number(id));
   if(!b) return toast('Backup not found','error');
-  if(!confirm(`⚠ RESTORE this backup?\n\nLabel: ${b.label}\nDate: ${new Date(b.ts).toLocaleString()}\n\nThis will REPLACE all current data (tasks, sales, inventory, etc.) with the snapshot. Cannot be undone.\n\nA new backup of CURRENT data will be created first for safety.`)) return;
-
+  if(!confirm(`⚠ RESTORE this backup?\n\nLabel: ${b.label}\nDate: ${fmtDT(b.ts)}\n\nThis will REPLACE all current data (tasks, sales, inventory, etc.) with the snapshot.\n\nA safety backup of the CURRENT data will be created first.`)) return;
   try{
-    // First, snapshot current state as safety backup
-    const safety = {...S};
-    delete safety.backups;
-    delete safety.aiHistory;
-    delete safety.auditLog;
-    if(!S.backups) S.backups = [];
-    S.backups.push({
-      ts: Date.now(),
-      label: `Pre-restore safety backup ${new Date().toLocaleDateString()}`,
-      data: JSON.stringify(safety)
-    });
-
-    // Parse and merge the restore data
-    const restored = JSON.parse(b.data);
-    const localCurrentRole = S.currentRole;
-    const localCloudSync = S.cloudSync;
-    const localGeminiKey = S.geminiApiKey;
-    const localBackups = S.backups; // keep updated backups
-    const localAuditLog = S.auditLog;
-
-    S = {...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...restored};
-    S.currentRole = localCurrentRole;
-    S.cloudSync = localCloudSync;
-    S.geminiApiKey = localGeminiKey;
-    S.backups = localBackups;
-    S.auditLog = localAuditLog;
+    await rpc('ws_backup_restore', {p_id: Number(id)});
+    closeModal();
+    await _reloadAllFromServer();
     pushAuditLog('backup.restore', `Restored: ${b.label}`);
     saveState();
-    closeModal();
-    renderPage();
-    toast(`Restored from "${b.label}" — refresh other devices to see changes`,'success');
+    toast(`Restored from "${b.label}"`,'success');
   }catch(e){
     toast('Restore failed: '+e.message,'error');
-    console.error(e);
   }
 }
 
-function deleteBackup(idx){
+async function deleteBackup(id){
   if(!isManager()) return;
-  const b = S.backups?.[idx];
+  const b = (window.__backupsList||[]).find(x=>Number(x.id)===Number(id));
   if(!b) return;
   if(!confirm(`Delete backup "${b.label}"?`)) return;
+  try{
+    await rpc('ws_backup_delete', {p_id: Number(id)});
+  }catch(e){
+    return toast('Delete failed: '+e.message,'error');
+  }
   pushAuditLog('backup.delete', b.label);
-  S.backups.splice(idx, 1);
   saveState();
-  if(currentPage === 'settings') renderPage();
   toast('Backup deleted');
-  // Re-open backups modal so user sees the updated list
   setTimeout(()=>openBackups(), 100);
 }
 
 function exportData(){
-  const blob = new Blob([JSON.stringify(S,null,2)], {type:'application/json'});
+  const out = {...S};
+  ['aiHistory','currentRole','cloudSync','backups','geminiApiKey','passwords','passwordChangedAt'].forEach(k=>delete out[k]);
+  const blob = new Blob([JSON.stringify(out,null,2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = `puregold_backup_${today()}.json`;
@@ -7898,22 +6398,27 @@ function importData(ev){
   const f = ev.target.files[0];
   if(!f) return;
   const r = new FileReader();
-  r.onload = e => {
+  r.onload = async e => {
     try{
       const data = JSON.parse(e.target.result);
-      if(!confirm('This will overwrite ALL current data. Continue?')) return;
-      S = {...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...data};
-      saveState(); renderPage();
+      if(!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
+      if(!confirm('This will overwrite ALL current data for everyone (a safety backup is made first). Continue?')){ ev.target.value=''; return; }
+      await rpc('ws_restore_data', {p_data: data});
+      await _reloadAllFromServer();
+      pushAuditLog('backup.restore', `Imported data file ${f.name}`);
+      saveState();
       toast('Data imported','success');
-    }catch(err){ toast('Invalid file','error'); }
+    }catch(err){ toast('Invalid file or import failed','error'); }
     ev.target.value='';
   };
   r.readAsText(f);
 }
 function resetAll(){
-  if(!confirm('Delete ALL data and reset to defaults? This cannot be undone.')) return;
-  if(!confirm('Are you absolutely sure?')) return;
-  localStorage.removeItem(KEY);
+  if(!confirm('Clear the data stored in this browser and download it again from the server?')) return;
+  try{
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(SYNC_KEY);
+  }catch(e){}
   location.reload();
 }
 
@@ -8159,7 +6664,7 @@ function openSaleModal(){
     </div>
     <div class="input-row">
       <div class="form-row" style="flex:1"><label class="label">Quantity</label><input class="input" id="sQty" type="number" min="1" value="1"></div>
-      <div class="form-row" style="flex:1"><label class="label">Price per unit (THB)</label><input class="input" id="sPrice" type="number" min="0" value="2500"></div>
+      <div class="form-row" style="flex:1"><label class="label">Price per unit (THB)</label><input class="input" id="sPrice" type="number" min="0" step="0.01" value=""></div>
     </div>
     <div class="form-row"><label class="label">Date & time of sale</label>
       <input class="input" id="sDate" type="datetime-local" value="${localDateTime}">
@@ -8211,7 +6716,7 @@ function filterSaleProducts(query){
     return `
       <div onclick="pickSaleProduct('${escapeHtml(p.id).replace(/'/g,"\\'")}')" style="padding:9px 14px;cursor:pointer;border-bottom:1px solid var(--line);font-size:13px" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background=''">
         <div style="font-weight:600;color:var(--text)">${escapeHtml(p.name)}</div>
-        <div class="muted" style="font-size:11px">${escapeHtml(p.id)} · ${escapeHtml(p.type||'?')} · Stock: ${stockTotal}</div>
+        <div class="muted" style="font-size:11px">${escapeHtml(p.id)} · ${escapeHtml(p.type||'?')} · Stock: ${stockTotal}${p.price?' · '+fmtTHB(p.price):''}</div>
       </div>
     `;
   }).join('');
@@ -8225,6 +6730,7 @@ function pickSaleProduct(pid){
   const sel = document.getElementById('sProdSelected');
   if(sel) sel.innerHTML = `✓ Selected: <strong>${escapeHtml(p.id)} · ${escapeHtml(p.name)}</strong>`;
   document.getElementById('sProdResults').style.display = 'none';
+  if(Number(p.price) > 0) document.getElementById('sPrice').value = Number(p.price);
 }
 
 function updateSalePaymentVisibility(){
@@ -8232,39 +6738,43 @@ function updateSalePaymentVisibility(){
   const isAtm = v.startsWith('ATM::');
   $('#paymentRow').style.display = isAtm ? 'block' : 'none';
 }
-function saveSale(){
+let _saleBusy = false;
+async function saveSale(){
+  if(_saleBusy) return;
   const pid = $('#sProd').value;
   if(!pid) return toast('Please select a product from the search results','error');
   const prod = S.products.find(p=>p.id===pid);
   if(!prod) return toast('Product not found','error');
   const qty = parseInt($('#sQty').value)||0;
-  const price = parseInt($('#sPrice').value)||0;
+  const price = Math.round((parseFloat($('#sPrice').value)||0)*100)/100;
   const [channel, warehouse] = $('#sWh').value.split('::');
   if(qty<=0 || price<=0) return toast('Invalid quantity or price','error');
   if((prod.warehouses[warehouse]||0) < qty){
     if(!confirm(`Only ${prod.warehouses[warehouse]||0} in stock at ${warehouse}. Record anyway?`)) return;
   }
   const payment = (channel==='ATM') ? $('#sPayment').value : '';
-
-  // Parse date from input
   const dateStr = $('#sDate').value;
   let saleDate = Date.now();
   if(dateStr){
     const parsed = new Date(dateStr).getTime();
     if(!isNaN(parsed)) saleDate = parsed;
   }
-
-  const newId = S.saleIdSeq++;
-  S.sales.push({
-    id: newId, productId:pid, productName:prod.name,
-    qty, price, channel, warehouse, payment,
-    staff: S.currentRole, date: saleDate,
-    updatedAt: Date.now(), updatedBy: S.currentRole
-  });
-  prod.warehouses[warehouse] = Math.max(0, (prod.warehouses[warehouse]||0) - qty);
-  pushAuditLog('sale.create', `Sale #${newId}: ${qty}× ${prod.name} @ ${warehouse} (${fmtTHB(qty*price)})`);
-  saveState(); closeModal(); renderPage();
-  toast(`Sale recorded · ${fmtTHB(qty*price)}`,'success');
+  _saleBusy = true;
+  try{
+    const rows = await salesWrite(
+      [{productId:pid, productName:prod.name, qty, price, channel, warehouse, payment, staff:S.currentRole, date:saleDate}],
+      [],
+      [{productId:pid, warehouse, delta:-qty}]
+    );
+    const newId = rows[0] ? rows[0].id : '?';
+    pushAuditLog('sale.create', `Sale #${newId}: ${qty}× ${prod.name} @ ${warehouse} (${fmtTHB(qty*price)})`);
+    saveState(); closeModal(); renderPage();
+    toast(`Sale recorded · ${fmtTHB(qty*price)}`,'success');
+  }catch(e){
+    toast('Could not save sale: '+e.message,'error');
+  }finally{
+    _saleBusy = false;
+  }
 }
 
 /* ====== EDITABLE LABELS ====== */
@@ -8330,7 +6840,7 @@ $('#notifBtn').addEventListener('click', ()=>{
     ${list.length===0?'<div class="empty"><div class="empty-title">All quiet</div></div>':
       list.slice(0,50).map(n=>`<div class="card mb-8" style="padding:12px${n.read?';opacity:0.6':''}">
         <div>${escapeHtml(n.text)}</div>
-        <div class="muted" style="font-size:11px;margin-top:4px">${new Date(n.ts).toLocaleString()}${n.forUser?' · for '+escapeHtml(n.forUser):''}</div>
+        <div class="muted" style="font-size:11px;margin-top:4px">${fmtDT(n.ts)}${n.forUser?' · for '+escapeHtml(n.forUser):''}</div>
       </div>`).join('')
     }
     <div class="flex gap-8" style="margin-top:18px">
@@ -8367,7 +6877,7 @@ $('#aiFab').addEventListener('click', ()=>{
     // Show greeting OUTSIDE aiHistory if empty — so it never gets persisted with stale role
     if(S.aiHistory.length===0){
       const userName = S.currentRole && S.currentRole !== 'null' ? S.currentRole : 'there';
-      const hasKey = !!S.geminiApiKey;
+      const hasKey = !!SESSION;
       const greetingEl = document.createElement('div');
       greetingEl.className = 'ai-msg bot';
       greetingEl.id = 'aiGreeting';
@@ -8488,7 +6998,7 @@ async function sendAi(){
 
   let reply, truncated = false;
   try {
-    if(S.geminiApiKey){
+    if(SESSION){
       try{
         const result = await callGemini(q);
         reply = result.text;
@@ -8514,7 +7024,7 @@ async function sendAi(){
 
 async function continueAi(){
   // Send a "continue" prompt to ask Gemini to keep going
-  if(!S.geminiApiKey) return toast('Continue requires Gemini API key','error');
+  if(!SESSION) return toast('Please log in again','error');
 
   // Mark the previous truncated message as no longer truncated (we're appending to it)
   const lastIdx = S.aiHistory.length - 1;
@@ -8592,13 +7102,13 @@ function buildContextSnapshot(){
   return `=== Puregold.sg Thailand — Internal Workspace ===
 Current user: ${S.currentRole}
 Date: ${new Date().toLocaleDateString('en-US',{weekday:'long', year:'numeric', month:'long', day:'numeric'})}
-Time: ${new Date().toLocaleTimeString()}
+Time: ${fmtT(Date.now())}
 Team members: ${['Manager', ...S.employees].join(', ')}
 
 === GOLD/SILVER PRICE ===
 Gold: ฿${S.goldPriceTHB}/g | Gold: ฿${Math.round((S.goldPriceTHB||0)*15.244)}/baht (Thai weight, 15.244g) | Silver: ฿${S.silverPriceTHB}/g
 USD spot: gold=$${Math.round(S.goldPriceUSD||0)}/oz, silver=$${(S.silverPriceUSD||0).toFixed(2)}/oz, USD/THB=${(S.usdToThb||0).toFixed(2)}
-Last update: ${S.lastPriceUpdate?new Date(S.lastPriceUpdate).toLocaleString():'never'}
+Last update: ${S.lastPriceUpdate?fmtDT(S.lastPriceUpdate):'never'}
 
 === USER'S OPEN TASKS (${myTasks.length}) ===
 ${myTasks.map(t=>`- [${priorityLabel(t.priority)}] ${t.title} (${t.category||'General'}${t.due?', due '+t.due:''})`).join('\n') || '(none)'}
@@ -8634,7 +7144,7 @@ ${lowStockAtms.length?`⚠ ATMs needing restock: ${lowStockAtms.map(x=>x.atm.nam
 ${S.products.map(p=>`- ${p.id} ${p.name} [${p.type}]: ${Object.entries(p.warehouses).map(([w,q])=>`${w}=${q}`).join(', ')}`).join('\n')}
 
 === RECENT SALES (last 10) ===
-${[...S.sales].sort((a,b)=>b.date-a.date).slice(0,10).map(s=>`- ${new Date(s.date).toLocaleDateString()}: ${s.qty}× ${s.productName} @ ${s.warehouse} via ${s.payment||s.channel} (฿${fmt(s.price*s.qty)}) by ${s.staff}`).join('\n')}
+${[...S.sales].sort((a,b)=>b.date-a.date).slice(0,10).map(s=>`- ${fmtD(s.date)}: ${s.qty}× ${s.productName} @ ${s.warehouse} via ${s.payment||s.channel} (฿${fmt(s.price*s.qty)}) by ${s.staff}`).join('\n')}
 
 === SHIPMENTS ===
 ${S.shipments.map(sh=>{
@@ -8724,20 +7234,27 @@ ${ctx}`;
   _geminiCallLog.push(Date.now());
 
   // Try models in order — stop early if we hit rate limit (all models share quota)
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
   let lastErr;
   for(const model of models){
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(S.geminiApiKey)}`;
+    const url = `${APP_CONFIG.cloudSync.supabaseUrl}/functions/v1/ai-chat`;
     try{
       const r = await fetch(url, {
         method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify(body)
+        headers:{
+          'Content-Type':'application/json',
+          'apikey': APP_CONFIG.cloudSync.supabaseAnonKey,
+          'Authorization': 'Bearer '+APP_CONFIG.cloudSync.supabaseAnonKey
+        },
+        body: JSON.stringify({ token: SESSION ? SESSION.token : '', model, payload: body })
       });
       if(!r.ok){
         const errText = await r.text();
         lastErr = new Error(`HTTP ${r.status}: ${errText.slice(0,200)}`);
-        // 429 = rate limit on shared quota — stop trying other models
+        if(r.status === 401 && errText.includes('invalid_session')){
+          _endSession('Session expired. Please log in again.');
+          throw lastErr;
+        }
         if(r.status === 429){
           throw new Error(`Gemini quota exceeded — please wait a minute. The free tier allows ~10 requests/minute across all 4 users.`);
         }
@@ -8807,7 +7324,7 @@ function aiReplyLocal(q){
     return t(`Today: ${todayS.length} sales, total ${fmtTHB(total)}.`, `วันนี้: ${todayS.length} รายการ ยอดรวม ${fmtTHB(total)}`);
   }
   if(/gold price|silver price|ราคาทอง|ราคาเงิน|giá vàng/.test(Q)){
-    const upd = S.lastPriceUpdate?new Date(S.lastPriceUpdate).toLocaleString():'never';
+    const upd = S.lastPriceUpdate?fmtDT(S.lastPriceUpdate):'never';
     const goldBaht = Math.round((S.goldPriceTHB||0)*15.244);
     return t(`Gold ${fmtTHB(S.goldPriceTHB)}/g · Gold ${fmtTHB(goldBaht)}/baht · Silver ${fmtTHB(S.silverPriceTHB)}/g (updated ${upd}).`,
              `ทอง ${fmtTHB(S.goldPriceTHB)}/กรัม · ทอง ${fmtTHB(goldBaht)}/บาท · เงิน ${fmtTHB(S.silverPriceTHB)}/กรัม`);
@@ -8894,7 +7411,7 @@ $('#goldTicker').addEventListener('click', ()=>{
         <div><strong>Per baht (15.244 g):</strong> ${fmtTHB(goldBaht)}</div>
       </div>
     </div>
-    <div class="muted mb-16" style="font-size:12px">Source: <a href="https://gold-api.com" target="_blank" style="color:var(--gold-dark)">gold-api.com</a> + <a href="https://frankfurter.dev" target="_blank" style="color:var(--gold-dark)">frankfurter.dev</a> · Last update: ${S.lastPriceUpdate?new Date(S.lastPriceUpdate).toLocaleString():'never'}</div>
+    <div class="muted mb-16" style="font-size:12px">Source: <a href="https://gold-api.com" target="_blank" style="color:var(--gold-dark)">gold-api.com</a> + <a href="https://frankfurter.dev" target="_blank" style="color:var(--gold-dark)">frankfurter.dev</a> · Last update: ${S.lastPriceUpdate?fmtDT(S.lastPriceUpdate):'never'}</div>
     <div class="input-row">
       <div class="form-row" style="flex:1"><label class="label">Gold per gram (THB)</label><input class="input" id="gpGold" type="number" value="${S.goldPriceTHB}"></div>
       <div class="form-row" style="flex:1"><label class="label">Silver per gram (THB)</label><input class="input" id="gpSilver" type="number" step="0.1" value="${S.silverPriceTHB}"></div>
@@ -8951,7 +7468,7 @@ function scheduleDailyReminder(){
       const d = new Date(sh.deliveryDate);
       const days = Math.ceil((d - new Date()) / 86400000);
       setTimeout(()=>{
-        pushNotifLocal(`📥 Delivery "${sh.name}" in ${days} day${days===1?'':'s'} (${sh.deliveryDate})`);
+        pushNotifLocal(`📥 Delivery "${sh.name}" in ${days} day${days===1?'':'s'} (${fmtISO(sh.deliveryDate)})`);
       }, delay);
       delay += 600;
     });
@@ -8979,40 +7496,26 @@ function scheduleDailyReminder(){
 }
 
 /* ====== INIT ====== */
-// Track session start to detect remote password change
-let _sessionStartTime = Date.now();
-
 function init(){
-  // === ALWAYS pull from cloud on app load (before login screen renders) ===
-  // This ensures: passwords, employees list, all data come from cloud, not stale DEFAULT_STATE.
-  // Critical for guest browsers / fresh devices where localStorage is empty.
-  if(S.cloudSync && S.cloudSync.enabled && S.cloudSync.binId){
-    // Show "syncing..." state during initial pull
-    pullFromCloud(true).then(()=>{
-      initAfterPull();
-    }).catch(()=>{
-      // If pull fails (offline, etc), continue with local data
-      initAfterPull();
-    });
+  if(SESSION && S.currentRole === SESSION.name){
+    pullFromCloud(true, {noRender:true}).finally(initAfterPull);
   } else {
+    SESSION = null;
+    try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    S.currentRole = null;
     initAfterPull();
   }
 }
 
 function initAfterPull(){
-  if(S.currentRole){
+  if(S.currentRole && SESSION){
     $('#loginScreen').style.display='none';
     $('#app').style.display='block';
     $('#currentRole').textContent = S.currentRole;
     renderSidebar(); renderPage();
     updateTickerUI(); updateNotifBadge();
     scheduleDailyReminder();
-    // Weekly auto-backup check (silent)
-    const backupCreated = checkAutoBackup();
-    // Save WITHOUT bumping globalUpdatedAt — auto-backup is local-only, not a real data change
-    if(backupCreated){
-      try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){}
-    }
+    setupRealtime();
     if(Date.now() - S.lastPriceUpdate > 3600000){
       fetchGoldPrice(true);
     }
@@ -9048,9 +7551,9 @@ window.openProductModal = openProductModal; window.saveProduct = saveProduct;
 window.deleteProduct = deleteProduct; window.addProductWarehouseRow = addProductWarehouseRow;
 window.fetchGoldPrice = fetchGoldPrice; window.saveGoldPrice = saveGoldPrice;
 window.editPassword = editPassword; window.savePassword = savePassword;
-window.addEmployee = addEmployee; window.removeEmployee = removeEmployee;
+window.addEmployee = addEmployee; window.removeEmployee = removeEmployee; window.confirmAddEmployee = confirmAddEmployee;
 window.exportData = exportData; window.importData = importData; window.resetAll = resetAll;
-window.saveGeminiKey = saveGeminiKey; window.clearGeminiKey = clearGeminiKey; window.testGeminiKey = testGeminiKey;
+window.testGeminiKey = testGeminiKey;
 window.saveMenuNames = saveMenuNames; window.resetMenuNames = resetMenuNames;
 window.openArticleModal = ()=>{}; window.openArticleView = ()=>{};
 window.saveArticle = ()=>{}; window.deleteArticle = ()=>{};
