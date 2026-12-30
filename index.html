@@ -1110,6 +1110,11 @@ function _applyServerData(data, force){
     }
     _base[k] = sj;
   });
+  // Restoring a backup from before this setting existed turns it off on the server
+  if(!('pancakeStock' in data) && (force || _canon(S.pancakeStock) === _base.pancakeStock)){
+    if(S.pancakeStock) changed = true;
+    delete S.pancakeStock; delete _base.pancakeStock;
+  }
   return changed;
 }
 function _normSale(r){
@@ -3081,8 +3086,8 @@ async function _pkCall(mode, from){
   }catch(e){ throw new Error('No connection to the server, or "pancake-sync" is not installed in Supabase'); }
   const out = await r.json().catch(()=>({}));
   if(r.status===404) throw new Error('"pancake-sync" is not installed in Supabase');
-  if(r.status===401) throw new Error('Session expired. Please log in again.');
-  if(!r.ok) throw new Error(out.error || 'Server error');
+  if(out.error==='invalid_session') throw new Error('Session expired. Please log in again.');
+  if(!r.ok || out.ok!==true) throw new Error(typeof out.error==='string' ? out.error : `"pancake-sync" in Supabase is not running the right code (${out.code || r.status})`);
   return out;
 }
 function _pkStart(){
@@ -3133,7 +3138,47 @@ async function _pkSync(st){
   renderPage({quiet:true});
   const c = res.counts || {};
   const n = (c.new||0)+(c.updated||0)+(c.removed||0);
-  toast(n ? `${n} order${n===1?'':'s'} updated from Pancake` : 'No new orders','success');
+  const k = (res.stock && res.stock.changed) || 0;
+  toast([n ? `${n} order${n===1?'':'s'} updated from Pancake` : 'No new orders', k ? `${k} stock number${k===1?'':'s'} updated` : ''].filter(Boolean).join(' · '),'success');
+}
+const _pkStock = () => Array.isArray(S.pancakeStock) ? S.pancakeStock : [];
+function pancakeStockCompare(){
+  _pkDo('Reading stock from Pancake…', async st=>{
+    await pushToCloud(true);
+    await pullFromCloud(true, {noRender:true});
+    const res = await _pkCall('stock');
+    if(!Array.isArray(res.warehouses)) throw new Error('"pancake-sync" in Supabase needs to be updated first');
+    const names = res.warehouses.map(w=>w.name);
+    const keep = st.pick || _pkStock();
+    st.pick = keep.length ? keep.filter(n=>names.includes(n)) : res.warehouses.filter(w=>w.pancake>0 && !w.hidden).map(w=>w.name);
+    st.stock = res;
+  });
+}
+function pancakeStockPick(i, on){
+  const st = window.__pk, name = st.stock.warehouses[i].name;
+  st.pick = st.pick.filter(n=>n!==name).concat(on ? [name] : []);
+  _pkRender();
+}
+function pancakeStockBack(){
+  const st = window.__pk;
+  st.stock = null; st.pick = null; st.error = '';
+  _pkRender();
+}
+function pancakeStockSave(){
+  const pick = window.__pk.pick;
+  if(!confirm(pick.length
+    ? `Replace the stock of ${pick.join(', ')} with the numbers from Pancake?\n\nAfter that it follows Pancake every 5 minutes. A backup is made first.`
+    : 'Stop taking stock from Pancake? The numbers stay as they are now, and orders take stock out again.')) return;
+  _pkDo('Updating stock…', async st=>{
+    if(pick.length) await rpc('ws_backup_create', {p_label:'Before Pancake stock sync'});
+    S.pancakeStock = pick;
+    pushAuditLog('pancake.stock', pick.join(', ') || 'Off');
+    saveState();
+    await pushToCloud(true);
+    if(!_srvVersion || _dirtyKeys().includes('pancakeStock')) throw new Error('Could not save. Please try again');
+    st.stock = null; st.pick = null;
+    await _pkSync(st);
+  });
 }
 function pancakeTurn(on){
   if(!on && !confirm('Turn off? New Pancake orders will stop coming in. Sales already added stay.')) return;
@@ -3183,6 +3228,7 @@ function _pkRender(){
     (r.unmatched.products||[]).forEach(p=>{ seen.products[p.key] = p; });
     if(r.unmatched.location) seen.locations[r.unmatched.location.key] = r.unmatched.location;
   });
+  if(st.stock) st.stock.locations.forEach(l=>{ seen.locations[l.key] = l; });
   st.keys = {products:Object.values(seen.products), locations:Object.values(seen.locations)};
   const saved = S.salesImportMap || {};
   const sel = (kind, i, key) => {
@@ -3229,8 +3275,38 @@ function _pkRender(){
     </div>` : '';
   const count = a => (st.preview||[]).filter(r=>r.action===a).length;
   const issues = count('issue');
+  const missing = list => list.length ? `<div class="muted" style="font-size:12px;margin-top:10px">In Pancake but not on this website: ${list.map(p=>`${escapeHtml(p.label)} (${fmt(p.units)})`).join(', ')}. Add them with New Product in Inventory if you want to see their stock here.</div>` : '';
+  const linked = _pkStock();
   let body = '';
-  if(s && !s.enabled){
+  if(st.stock){
+    const pick = st.pick, diff = st.stock.rows.filter(r=>pick.includes(r.warehouse));
+    body = `
+      <p style="font-size:13px;line-height:1.6;margin-bottom:14px">Tick the warehouses whose stock should follow Pancake. From then on, change their stock in Pancake: numbers changed here are replaced within 5 minutes.</p>
+      <div style="overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <table class="si-table"><thead><tr><th>Warehouse here</th><th>In Pancake</th><th style="text-align:right">Stock here</th><th style="text-align:right">Stock in Pancake</th><th style="text-align:right">Products that differ</th></tr></thead><tbody>
+          ${st.stock.warehouses.map((w,i)=>`<tr>
+            <td><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" ${dis} ${pick.includes(w.name)?'checked':''} onchange="pancakeStockPick(${i},this.checked)">${escapeHtml(w.name)}</label></td>
+            <td>${w.sources.map(escapeHtml).join('<br>')}${w.hidden?'<div style="color:var(--red);font-size:11px">The API key may not see this stock</div>':''}</td>
+            <td style="text-align:right">${fmt(w.site)}</td>
+            <td style="text-align:right;${!w.pancake&&w.site?'color:var(--red)':''}">${fmt(w.pancake)}</td>
+            <td style="text-align:right">${w.differ}</td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>
+      ${matchTable}
+      ${diff.length?`<div class="section-title" style="font-size:14px;margin:16px 0 8px">What will change</div>
+      <div style="overflow:auto;max-height:36vh;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <table class="si-table"><thead><tr><th>Product</th><th>Warehouse</th><th style="text-align:right">Now</th><th style="text-align:right">New</th></tr></thead><tbody>
+          ${diff.map(r=>`<tr><td>${escapeHtml(r.id)} <span class="muted">${escapeHtml(r.name)}</span></td><td>${escapeHtml(r.warehouse)}</td><td style="text-align:right">${fmt(r.site)}</td><td style="text-align:right"><strong>${fmt(r.pancake)}</strong></td></tr>`).join('')}
+        </tbody></table>
+      </div>`:(pick.length?'<div style="font-size:13px;margin-top:14px">Stock here already matches Pancake.</div>':'')}
+      ${missing(st.stock.products.filter(p=>p.warehouses.some(w=>pick.includes(w))))}
+      <div class="flex gap-8 flex-wrap" style="margin-top:16px">
+        ${pick.length||linked.length?`<button class="btn btn-primary" ${dis} onclick="pancakeStockSave()">${pick.length?'Use Pancake stock':'Stop using Pancake stock'}</button>`:''}
+        <button class="btn btn-ghost" ${dis} onclick="pancakeStockCompare()">Compare again</button>
+        <button class="btn btn-ghost" ${dis} onclick="pancakeStockBack()">Back</button>
+      </div>`;
+  }else if(s && !s.enabled){
     body = `
       <p style="font-size:13px;line-height:1.6;margin-bottom:14px">New Pancake orders go into Sales every 5 minutes, and stock is taken from the matching warehouse. Canceled or returned orders are taken out again.</p>
       <div class="flex gap-8 items-center flex-wrap" style="margin-bottom:14px">
@@ -3251,11 +3327,16 @@ function _pkRender(){
         <div class="muted">Last checked ${when(s.last_ok_at)}</div>
         ${s.cron?'':`<div style="color:var(--red)">The 5-minute timer is not running in Supabase. Orders only come in when you press Check now.</div>`}
         ${s.last_error?`<div style="color:var(--red)">Last try failed (${when(s.last_run_at)}): ${escapeHtml(s.last_error)}</div>`:''}
+        <div style="margin-top:8px">${linked.length?`Stock of ${linked.map(escapeHtml).join(', ')} follows Pancake`:'Stock does not follow Pancake yet'}</div>
+        ${linked.length&&s.stock?`<div class="muted">Stock last read ${when(s.stock.ok_at)}</div>
+        ${[s.stock.error, ...(s.stock.problems||[])].filter(Boolean).map(x=>`<div style="color:var(--red)">${escapeHtml(x)}</div>`).join('')}
+        ${missing(s.stock.missing||[])}`:''}
       </div>
       ${table?`<div class="section-title" style="font-size:14px;margin-bottom:8px">Needs your attention</div>${table}`:''}${matchTable}
       <div class="flex gap-8 flex-wrap" style="margin-top:16px">
         <button class="btn btn-primary" ${dis} onclick="pancakeSyncNow()">Check now</button>
         <button class="btn btn-ghost" ${dis} onclick="pancakeSyncNow(true)">Compare all orders</button>
+        <button class="btn btn-ghost" ${dis} onclick="pancakeStockCompare()">Compare stock</button>
         <button class="btn btn-ghost" ${dis} style="color:var(--red)" onclick="pancakeTurn(false)">Turn off</button>
         <button class="btn btn-ghost" onclick="closeModal()">Close</button>
       </div>`;
@@ -4440,7 +4521,7 @@ pageRenderers.inventory = (m) => {
               <th style="background:var(--soft);white-space:nowrap">Product ID</th>
               <th style="background:var(--soft);white-space:nowrap">Name</th>
               <th style="background:var(--soft);white-space:nowrap">Type</th>
-              ${warehouses.map(w=>`<th style="text-align:right;background:var(--soft);white-space:nowrap;min-width:110px" title="${escapeHtml(w)}">${escapeHtml(w)}</th>`).join('')}
+              ${warehouses.map(w=>`<th style="text-align:right;background:var(--soft);white-space:nowrap;min-width:110px" title="${escapeHtml(w)}">${escapeHtml(w)}${_pkStock().includes(w)?'<div style="font-weight:400;text-transform:none;letter-spacing:0">from Pancake</div>':''}</th>`).join('')}
               <th style="text-align:right;background:var(--soft);white-space:nowrap">Total</th>
               <th style="background:var(--soft);white-space:nowrap">Status</th>
               ${isManager()?`<th style="background:var(--soft);text-align:right;white-space:nowrap">Actions</th>`:''}
@@ -4699,12 +4780,12 @@ function openProductModal(idx){
     </div>
     <div class="form-row" style="border-top:1px solid var(--line);padding-top:14px">
       <label class="label">Stock per warehouse</label>
-      <div class="muted" style="font-size:12px;margin-bottom:8px">Edit existing values or add new warehouses.</div>
+      <div class="muted" style="font-size:12px;margin-bottom:8px">Edit existing values or add new warehouses.${_pkStock().length?` ${_pkStock().map(escapeHtml).join(', ')}: change in Pancake POS.`:''}</div>
       <div id="pWarehouseRows">
         ${allWarehouseNames.map(w=>`
           <div class="flex gap-8" style="margin-bottom:6px;align-items:center" data-wh-row>
             <input class="input" data-wh-name style="flex:1;background:var(--soft)" value="${escapeHtml(w)}" readonly>
-            <input class="input" data-wh-qty type="number" min="0" style="width:90px;text-align:right" value="${p.warehouses[w]||0}">
+            <input class="input" data-wh-qty type="number" min="0" style="width:90px;text-align:right${_pkStock().includes(w)?';background:var(--soft)':''}" value="${p.warehouses[w]||0}" ${_pkStock().includes(w)?'readonly title="From Pancake POS"':''}>
           </div>
         `).join('')}
       </div>
@@ -4902,7 +4983,7 @@ function openTransferModal(idx){
 
   modal(`
     <h3>${isNew?'Transfer Stock':'Edit Transfer'}</h3>
-    <div class="muted" style="font-size:12px;margin-bottom:14px">Move one or more products from one warehouse to another. Balances update automatically.</div>
+    <div class="muted" style="font-size:12px;margin-bottom:14px">Move one or more products from one warehouse to another. Balances update automatically.${_pkStock().length?` ${_pkStock().map(escapeHtml).join(', ')} follow Pancake POS, so make this transfer in Pancake too.`:''}</div>
     <div class="input-row">
       <div class="form-row" style="flex:1">
         <label class="label">From warehouse</label>
@@ -7800,6 +7881,8 @@ window.exportSalesExcel = exportSalesExcel;
 window.openSalesImport = openSalesImport; window.salesImportFile = salesImportFile;
 window.salesImportMapProduct = salesImportMapProduct; window.salesImportMapLoc = salesImportMapLoc;
 window.openPancake = openPancake; window.pancakePreview = pancakePreview; window.pancakeTurn = pancakeTurn;
+window.pancakeStockCompare = pancakeStockCompare; window.pancakeStockPick = pancakeStockPick;
+window.pancakeStockBack = pancakeStockBack; window.pancakeStockSave = pancakeStockSave;
 window.pancakeSyncNow = pancakeSyncNow; window.pancakeMatch = pancakeMatch; window.pancakeDismiss = pancakeDismiss;
 window.salesImportConfirm = salesImportConfirm; window.downloadSalesTemplate = downloadSalesTemplate;
 window.applySalesRange = applySalesRange; window.clearSalesFilter = clearSalesFilter;
