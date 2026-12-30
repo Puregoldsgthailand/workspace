@@ -2637,6 +2637,7 @@ pageRenderers.sales = (m) => {
         <h1 class="page-title editable" data-edit="navLabels.sales">${escapeHtml(S.navLabels.sales)}</h1>
       </div>
       <div class="flex gap-8 flex-wrap">
+        ${isManager()?`<button class="btn btn-ghost" onclick="openPancake()">Pancake POS</button>`:''}
         ${isManager()?`<button class="btn btn-ghost" onclick="openSalesImport()">Import Excel</button>`:''}
         <button class="btn btn-ghost" onclick="exportSalesExcel()">Export Excel</button>
         <button class="btn btn-primary" onclick="openSaleModal()">+ Record sale</button>
@@ -2723,7 +2724,7 @@ pageRenderers.sales = (m) => {
           <div class="sale-row">
             <div>
               <div class="product-name">${escapeHtml(s.productName)}</div>
-              <div class="muted" style="font-size:11px">${escapeHtml(s.productId||'—')} · by ${escapeHtml(s.staff||'?')}</div>
+              <div class="muted" style="font-size:11px">${escapeHtml(s.productId||'—')} · ${String(s.importBatch||'').startsWith('PANCAKE-') ? 'Pancake '+escapeHtml(String(s.importRef||'').split('|')[0]) : 'by '+escapeHtml(s.staff||'?')}</div>
             </div>
             <div>
               <span class="channel-tag ${s.channel.toLowerCase()}">${escapeHtml(s.channel)}</span>
@@ -3063,6 +3064,212 @@ function exportSalesExcel(){
     console.error(e);
   }
 }
+
+/* ---------- PANCAKE POS ---------- */
+async function _pkCall(mode, from){
+  let r;
+  try{
+    r = await fetch(`${APP_CONFIG.cloudSync.supabaseUrl}/functions/v1/pancake-sync`, {
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'apikey': APP_CONFIG.cloudSync.supabaseAnonKey,
+        'Authorization': 'Bearer '+APP_CONFIG.cloudSync.supabaseAnonKey
+      },
+      body: JSON.stringify({token: SESSION && SESSION.token, mode, from})
+    });
+  }catch(e){ throw new Error('No connection to the server, or "pancake-sync" is not installed in Supabase'); }
+  const out = await r.json().catch(()=>({}));
+  if(r.status===404) throw new Error('"pancake-sync" is not installed in Supabase');
+  if(r.status===401) throw new Error('Session expired. Please log in again.');
+  if(!r.ok) throw new Error(out.error || 'Server error');
+  return out;
+}
+function _pkStart(){
+  const last = Math.max(0, ...S.sales.map(s=>Number((String(s.importBatch||'').match(/^IMP-(\d+)$/)||[])[1])||0));
+  return dateKey(new Date(last || Date.now()));
+}
+async function openPancake(){
+  if(!isManager()) return;
+  window.__pk = {busy:'Loading…', status:null, preview:null, error:''};
+  _pkRender();
+  await _pkLoad();
+}
+async function _pkLoad(){
+  const st = window.__pk;
+  try{
+    st.status = await rpc('ws_pancake_status');
+    if(!st.from) st.from = st.status.start_at ? dateKey(new Date(st.status.start_at)) : _pkStart();
+  }catch(e){
+    st.error = /could not find|schema cache/i.test(e.message) ? 'The Pancake setup has not been run in Supabase yet.' : e.message;
+  }
+  st.busy = '';
+  _pkRender();
+}
+async function _pkDo(label, fn){
+  const st = window.__pk;
+  if(!st || st.busy) return;
+  st.busy = label; st.error = '';
+  _pkRender();
+  try{ await fn(st); }catch(e){ st.error = e.message; }
+  st.busy = '';
+  _pkRender();
+}
+const _pkIso = d => d+'T00:00:00+07:00';
+function pancakePreview(){
+  const from = $('#pkFrom') ? $('#pkFrom').value : '';
+  if(!from) return toast('Choose a start date','error');
+  window.__pk.from = from;
+  _pkDo('Reading orders from Pancake…', async st=>{
+    await pushToCloud(true);
+    st.preview = (await _pkCall('preview', _pkIso(from))).rows;
+  });
+}
+async function _pkSync(st){
+  await pushToCloud(true);
+  const res = await _pkCall('sync');
+  await pullFromCloud(true, {noRender:true});
+  st.status = await rpc('ws_pancake_status');
+  renderPage({quiet:true});
+  const c = res.counts || {};
+  const n = (c.new||0)+(c.updated||0)+(c.removed||0);
+  toast(n ? `${n} order${n===1?'':'s'} updated from Pancake` : 'No new orders','success');
+}
+function pancakeTurn(on){
+  if(!on && !confirm('Turn off? New Pancake orders will stop coming in. Sales already added stay.')) return;
+  _pkDo(on?'Adding orders…':'Turning off…', async st=>{
+    await rpc('ws_pancake_set', {p_enabled: on, p_start: on ? _pkIso(st.from) : null});
+    pushAuditLog('pancake.'+(on?'on':'off'), on ? `From ${st.from}` : '');
+    saveState();
+    st.preview = null;
+    st.status = await rpc('ws_pancake_status');
+    if(on) await _pkSync(st);
+  });
+}
+function pancakeSyncNow(all){
+  if(all && !confirm('Compare every Pancake order since the start date with Sales, and correct what differs?\n\nChanges made by hand to these sales will be replaced. A backup is made first.')) return;
+  _pkDo('Reading orders from Pancake…', async st=>{
+    if(all) await rpc('ws_pancake_set', {p_enabled: true, p_recheck: true});
+    await _pkSync(st);
+  });
+}
+function pancakeMatch(kind, i, v){
+  const k = window.__pk.keys[kind][i];
+  if(!k) return;
+  if(!S.salesImportMap) S.salesImportMap = {products:{}, locations:{}};
+  if(!S.salesImportMap[kind]) S.salesImportMap[kind] = {};
+  if(v) S.salesImportMap[kind][k.key] = v; else delete S.salesImportMap[kind][k.key];
+  saveState();
+}
+function pancakeDismiss(key){
+  _pkDo('Saving…', async st=>{
+    await rpc('ws_pancake_dismiss', {p_key: key});
+    st.status = await rpc('ws_pancake_status');
+  });
+}
+function _pkRender(){
+  const st = window.__pk;
+  if(!st) return;
+  const open = document.getElementById('modalBg').classList.contains('show');
+  if(!open && st.drawn) return;
+  st.drawn = true;
+  const s = st.status;
+  const when = t => t ? new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+  const dis = st.busy ? 'disabled' : '';
+  const rows = st.preview || (s ? s.attention : []);
+  const seen = {products:{}, locations:{}};
+  rows.forEach(r=>{
+    if(!r.unmatched) return;
+    (r.unmatched.products||[]).forEach(p=>{ seen.products[p.key] = p; });
+    if(r.unmatched.location) seen.locations[r.unmatched.location.key] = r.unmatched.location;
+  });
+  st.keys = {products:Object.values(seen.products), locations:Object.values(seen.locations)};
+  const saved = S.salesImportMap || {};
+  const sel = (kind, i, key) => {
+    const cur = (saved[kind]||{})[key] || '';
+    const opts = kind==='products'
+      ? S.products.map(p=>[p.id, p.id+' — '+p.name])
+      : [[SI_ONLINE,'Online · Online Warehouse'], ...S.atms.map(a=>['ATM::'+a.name,'ATM · '+a.name])];
+    return `<select class="input" ${dis} onchange="pancakeMatch('${kind}',${i},this.value)"><option value="">— Choose —</option>${opts.map(([v,l])=>`<option value="${escapeHtml(v)}" ${v===cur?'selected':''}>${escapeHtml(l)}</option>`).join('')}</select>`;
+  };
+  const matchTable = (st.keys.products.length || st.keys.locations.length) ? `
+    <div class="section-title" style="font-size:14px;margin:16px 0 8px">Match with this website</div>
+    <div style="overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+      <table class="si-table"><thead><tr><th>Name in Pancake</th><th>Name here</th></tr></thead><tbody>
+        ${st.keys.locations.map((k,i)=>`<tr><td>${escapeHtml(k.label)}</td><td>${sel('locations',i,k.key)}</td></tr>`).join('')}
+        ${st.keys.products.map((k,i)=>`<tr><td>${escapeHtml(k.label)}</td><td>${sel('products',i,k.key)}</td></tr>`).join('')}
+      </tbody></table>
+    </div>` : '';
+  const tag = r => {
+    const t = (cls, text) => `<span class="task-tag ${cls}">${escapeHtml(text)}</span>`;
+    const note = r.note ? `<div class="muted" style="font-size:11px;margin-top:4px">${escapeHtml(r.note)}</div>` : '';
+    if(r.action==='issue' || r.state==='issue') return t('tag-high','Not added')+note;
+    if(!r.action) return t('tag-mid','Please check')+note;
+    if(r.action==='new') return t('tag-low','Will be added')+note;
+    if(r.action==='updated') return t('tag-mid','Will be changed')+note;
+    if(r.action==='removed') return t('tag-mid','Will be removed')+note;
+    if(r.action==='void') return t('','Canceled');
+    return t('','Already in Sales')+note;
+  };
+  const order = {issue:0, new:1, updated:2, removed:2};
+  const list = st.preview ? [...rows].sort((a,b)=>((order[a.action]??3)-(order[b.action]??3)) || b.at.localeCompare(a.at)) : rows;
+  const table = list.length ? `
+    <div style="overflow:auto;max-height:44vh;border:1px solid var(--line);border-radius:var(--radius-sm)">
+      <table class="si-table"><thead><tr><th>Order</th><th>Date</th>${st.preview?'<th>Products</th><th>Warehouse</th>':''}<th style="text-align:right">Total</th><th>Result</th>${st.preview?'':'<th></th>'}</tr></thead><tbody>
+        ${list.map(r=>`<tr>
+          <td style="white-space:nowrap">${escapeHtml(r.no)}</td>
+          <td style="white-space:nowrap">${when(r.at)}</td>
+          ${st.preview?`<td>${r.lines.map(l=>`${l.qty} × ${escapeHtml(l.productId)} <span class="muted">${fmtTHB(l.price)}</span>`).join('<br>')}</td>
+          <td>${escapeHtml(r.warehouse)}${r.payment?`<div class="muted" style="font-size:11px">${escapeHtml(r.payment)}</div>`:''}</td>`:''}
+          <td style="text-align:right;white-space:nowrap">${Number(r.total)?fmtTHB(Number(r.total)):''}</td>
+          <td>${tag(r)}</td>
+          ${st.preview?'':`<td>${r.state==='issue'?'':`<button class="btn btn-ghost btn-sm" ${dis} onclick="pancakeDismiss('${escapeHtml(String(r.key).replace(/[^\w-]/g,''))}')">Done</button>`}</td>`}
+        </tr>`).join('')}
+      </tbody></table>
+    </div>` : '';
+  const count = a => (st.preview||[]).filter(r=>r.action===a).length;
+  const issues = count('issue');
+  let body = '';
+  if(s && !s.enabled){
+    body = `
+      <p style="font-size:13px;line-height:1.6;margin-bottom:14px">New Pancake orders go into Sales every 5 minutes, and stock is taken from the matching warehouse. Canceled or returned orders are taken out again.</p>
+      <div class="flex gap-8 items-center flex-wrap" style="margin-bottom:14px">
+        <label class="label" for="pkFrom" style="margin:0">Orders from</label>
+        <input class="input" type="date" id="pkFrom" value="${escapeHtml(st.from||'')}" max="${today()}" style="width:auto" ${dis} onchange="window.__pk.from=this.value;window.__pk.preview=null;_pkRender()">
+        <button class="btn ${st.preview?'btn-ghost':'btn-primary'}" ${dis} onclick="pancakePreview()">${st.preview?'Check again':'Check orders'}</button>
+      </div>
+      ${st.preview ? `<div style="font-size:13px;margin-bottom:10px">${st.preview.length ? `<strong>${count('new')}</strong> will be added · ${st.preview.length-count('new')-issues} already in Sales or canceled${issues?` · <strong style="color:var(--red)">${issues}</strong> not added`:''}` : 'No orders since this date.'}</div>` : ''}
+      ${table}${matchTable}
+      <div class="flex gap-8 flex-wrap" style="margin-top:16px">
+        ${st.preview?`<button class="btn btn-primary" ${dis} onclick="pancakeTurn(true)">Turn on${count('new')?` and add ${count('new')} order${count('new')===1?'':'s'}`:''}</button>`:''}
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>`;
+  }else if(s){
+    body = `
+      <div class="card" style="box-shadow:none;margin-bottom:14px;font-size:13px;line-height:1.7">
+        <div><span class="task-tag tag-low">On</span> &nbsp;Orders from ${new Date(s.start_at).toLocaleDateString('en-GB')} · ${s.counts.ok} in Sales</div>
+        <div class="muted">Last checked ${when(s.last_ok_at)}</div>
+        ${s.cron?'':`<div style="color:var(--red)">The 5-minute timer is not running in Supabase. Orders only come in when you press Check now.</div>`}
+        ${s.last_error?`<div style="color:var(--red)">Last try failed (${when(s.last_run_at)}): ${escapeHtml(s.last_error)}</div>`:''}
+      </div>
+      ${table?`<div class="section-title" style="font-size:14px;margin-bottom:8px">Needs your attention</div>${table}`:''}${matchTable}
+      <div class="flex gap-8 flex-wrap" style="margin-top:16px">
+        <button class="btn btn-primary" ${dis} onclick="pancakeSyncNow()">Check now</button>
+        <button class="btn btn-ghost" ${dis} onclick="pancakeSyncNow(true)">Compare all orders</button>
+        <button class="btn btn-ghost" ${dis} style="color:var(--red)" onclick="pancakeTurn(false)">Turn off</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>`;
+  }else if(!st.busy){
+    body = `<button class="btn btn-ghost" onclick="closeModal()">Close</button>`;
+  }
+  modal(`
+    <h3>Pancake POS</h3>
+    ${st.error?`<div class="card" style="box-shadow:none;margin-bottom:14px;font-size:13px;color:var(--red)">${escapeHtml(st.error)}</div>`:''}
+    ${st.busy?`<div class="muted" style="font-size:13px;margin-bottom:14px">${escapeHtml(st.busy)}</div>`:''}
+    ${body}
+  `, {wide:true});
+}
+window._pkRender = _pkRender;
 
 const SALES_IMPORT_FIELDS = {
   date:['date','paytime','paymenttime','createtime','createdat','createdtime','orderdate','ordertime','saledate','datetime','transactiondate','transactiontime'],
@@ -7592,6 +7799,8 @@ window.submitPassword = submitPassword; window.backToRoleSelect = backToRoleSele
 window.exportSalesExcel = exportSalesExcel;
 window.openSalesImport = openSalesImport; window.salesImportFile = salesImportFile;
 window.salesImportMapProduct = salesImportMapProduct; window.salesImportMapLoc = salesImportMapLoc;
+window.openPancake = openPancake; window.pancakePreview = pancakePreview; window.pancakeTurn = pancakeTurn;
+window.pancakeSyncNow = pancakeSyncNow; window.pancakeMatch = pancakeMatch; window.pancakeDismiss = pancakeDismiss;
 window.salesImportConfirm = salesImportConfirm; window.downloadSalesTemplate = downloadSalesTemplate;
 window.applySalesRange = applySalesRange; window.clearSalesFilter = clearSalesFilter;
 window.filterSaleProducts = filterSaleProducts; window.pickSaleProduct = pickSaleProduct;
